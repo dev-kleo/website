@@ -23,7 +23,7 @@ function metadata(html) {
 }
 
 function readSchema(html) {
-  const script = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+  const script = html.split("</head>")[0].match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
   assert.ok(script);
   return JSON.parse(script[1]);
 }
@@ -38,7 +38,7 @@ test("homepage and researcher profile share the canonical academic identity", as
     assert.deepEqual(byId[person].alternateName, ["Дей Абхишек"]);
     assert.equal(byId[person].affiliation["@id"], organization);
     assert.equal(byId[organization].founder["@id"], person);
-    assert.equal(byId[person].sameAs.length, 4);
+    assert.equal(byId[person].sameAs.length, 5);
     if (file === "index.html") {
       for (const path of ["/abhishek-dey", "/publications", "/projects"]) {
         assert.ok(html.includes(`href="${path}"`));
@@ -104,4 +104,55 @@ test("publications view links to the paper pages and real external sources", asy
   metadata(html);
   assert.ok(html.includes('href="/publications/rag-assistants-higher-education"'));
   assert.doesNotMatch(html, /href="(?:|https:\/\/example\.(?:com|org|net)[^"]*)"/);
+});
+
+test("the sitemap covers canonical pages with complete metadata and semantic HTML", async () => {
+  const sitemap = await read("sitemap.xml");
+  const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), ([, url]) => url);
+  assert.equal(new Set(urls).size, urls.length);
+  for (const path of ["/", "/research", "/projects", "/abhishek-dey", "/publications"]) {
+    assert.ok(urls.includes(domain + path));
+  }
+
+  const titles = new Set();
+  for (const url of urls) {
+    const { origin, pathname } = new URL(url);
+    assert.equal(origin, domain);
+    const html = await read(pathname === "/" ? "index.html" : `${pathname.slice(1)}.html`);
+    const meta = metadata(html);
+    const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+    assert.ok(title && !titles.has(title), url);
+    titles.add(title);
+    assert.equal(meta.get("og:url"), url);
+    assert.match(meta.get("description").replace(/&(?:#x[0-9a-f]+|#\d+|[a-z]+);/gi, "x"), /^.{140,160}$/u, url);
+    assert.ok(meta.get("og:image") && meta.get("twitter:image"), url);
+    assert.doesNotMatch(meta.get("robots") ?? "", /noindex|nofollow/i);
+    assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, url);
+    assert.equal([...html.matchAll(/<main(?:\s|>)/g)].length, 1, url);
+    for (const [img] of html.matchAll(/<img\b[^>]+>/g)) {
+      assert.match(img, /\balt="[^"]*"/, url);
+    }
+  }
+});
+
+test("crawler allowances and app structured data are exported", async () => {
+  const robots = await read("robots.txt");
+  for (const bot of ["Googlebot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot"]) {
+    assert.ok(robots.includes(`User-Agent: ${bot}\n`));
+  }
+  assert.doesNotMatch(robots, /^Disallow:\s*\/$/m);
+
+  const homepage = readSchema(await read("index.html"));
+  const identity = homepage["@graph"].find((item) => item["@id"] === person);
+  assert.equal(identity.jobTitle, "Independent Researcher and Software Developer");
+  assert.equal(identity.email, "hello.deyabhishek@gmail.com");
+
+  for (const file of ["projects", "openhighlights", "save-image-as", "ozon-price-tracker", "ru/ozon-price-tracker", "flappy-bird", "uniassist"]) {
+    const schema = readSchema(await read(`${file}.html`));
+    const nodes = schema["@graph"] ?? [schema];
+    assert.ok(nodes.some((node) => [node["@type"]].flat().includes("SoftwareApplication")), file);
+    if (!["flappy-bird", "uniassist"].includes(file)) {
+      assert.ok(nodes.some((node) => node["@type"] === "FAQPage"), file);
+    }
+  }
 });

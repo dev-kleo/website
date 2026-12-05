@@ -1,3 +1,5 @@
+import { faqSchema, schemaContext, structuredData } from "../academic-seo";
+import { softwareSchema } from "../software-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,15 +11,7 @@ import "./save-image-as.css";
 const chromeWebStoreUrl: string | null = "https://chrome.google.com/webstore/detail/ghmmpjlfacblejdpglabgonjpkplogkh";
 
 const title = "Save Image As PNG – Image Saver & Converter";
-const description = "Right-click any image and save it as PNG, JPG, WebP or AVIF. Grab all images as a ZIP, copy as PNG, shrink to a target file size. Offline, no tracking, no account.";
-
-export const metadata: Metadata = {
-  title: `${title} | Dey Intelligence`,
-  description,
-  alternates: { canonical: "/save-image-as" },
-  openGraph: { type: "website", title, description, url: "/save-image-as", images: [{ url: "/images/save-image-as/popup-light.png", alt: "Save Image As: Grab all images panel" }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/images/save-image-as/popup-light.png"] },
-};
+const description = "Right-click any image and save it as PNG, JPG, WebP or AVIF. Grab all images as a ZIP, copy as PNG, shrink to a target file size. Works offline with no account.";
 
 const features = [
   ["Right-click, any format", "Save as PNG, JPG, WebP, AVIF, or keep the original. Transparency stays in PNG, WebP and AVIF; JPG fills it with the colour you choose."],
@@ -40,13 +34,22 @@ const privacyRows = [
   ["Metadata", "EXIF and GPS data is removed from converted images by default."],
 ];
 
-const faq = [
+const faq: ReadonlyArray<readonly [string, string]> = [
   ["Does it work offline?", "Yes for images already loaded in your browser. Conversion happens on your computer; no server is involved."],
   ["Why does it sometimes ask for access to a website?", "Some image servers do not allow other pages to read their images. When that happens, the extension asks Chrome for access to that one site, only then. You can say no and nothing is saved."],
   ["Are animated GIFs supported?", "They are saved as their first frame when converting. Choose “Original” to keep the animation."],
   ["Is there a size limit?", "Images over 64 megapixels or 128 MB are refused with a clear message so your browser does not freeze. “Original” still works for those."],
   ["Does it work in Edge, Brave and other browsers?", "It is built for Chrome and works with Chromium-based browsers that support Chrome extensions."],
 ];
+
+export const metadata: Metadata = {
+  title: `${title} | DeyIntelligence`,
+  description,
+  other: structuredData({ "@context": schemaContext, "@graph": [softwareSchema("save-image-as"), faqSchema(faq)] }),
+  alternates: { canonical: "/save-image-as" },
+  openGraph: { type: "website", title, description, url: "/save-image-as", images: [{ url: "/images/save-image-as/popup-light.png", alt: "Save Image As: Grab all images panel" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/save-image-as/popup-light.png"] },
+};
 
 function GetButton({ label }: { label: string }) {
   return chromeWebStoreUrl ? (
@@ -61,7 +64,7 @@ export default function SaveImageAsPage() {
     <main className="page-content sia-page" id="main-content">
       <section className="sia-hero">
         <div>
-          <p className="eyebrow">A Dey Intelligence product · Chrome extension</p>
+          <p className="eyebrow">A DeyIntelligence product · Chrome extension</p>
           <h1>Save any image as <em>PNG, JPG, WebP or AVIF.</em></h1>
           <p className="sia-lede">Right-click, pick a format, done. It converts on your computer, works offline, and never tracks you.</p>
           <div className="hero-actions"><GetButton label="Add to Chrome" /><a className="text-action" href="#features">See what it does <span aria-hidden="true">↓</span></a></div>

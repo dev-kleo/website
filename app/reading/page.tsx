@@ -7,8 +7,8 @@ import { currentlyReading, finishedBooks } from "../reading-data";
 
 export const metadata = pageMetadata(
   "/reading",
-  "Reading — Dey Intelligence",
-  "Books Abhishek Dey is currently reading and has recently finished.",
+  "Reading — DeyIntelligence",
+  "Browse Abhishek Dey’s current and recently finished books, with notes on the ideas shaping his independent research and software work at DeyIntelligence.",
 );
 
 export default function ReadingPage() {

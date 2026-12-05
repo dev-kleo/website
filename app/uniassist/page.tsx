@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
+import { pageMetadata, schemaContext, structuredData } from "../academic-seo";
+import { softwareSchema } from "../software-seo";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { profile } from "../site-config";
 import "./uniassist.css";
 
-// TODO: replace with the real bot link, e.g. https://t.me/your_bot_username
-const telegramBotUrl = "https://t.me/TELEGRAM_BOT_LINK";
-const title = "UniAssist — A Telegram assistant for international students";
-const description = "UniAssist is an early-stage Telegram assistant that answers international students’ questions about university life using retrieval-augmented generation over verified university information.";
+// TODO: Add the public Telegram bot URL when available.
+const telegramBotUrl: string | undefined = undefined;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/uniassist" },
-  openGraph: { type: "website", siteName: profile.brand, title, description, url: "/uniassist", images: [{ url: "/og-v2.png", width: 1731, height: 909, alt: "Dey Intelligence — Abhishek Dey, AI Engineer & Product Builder" }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/og-v2.png"] },
+export const metadata = {
+  ...pageMetadata(
+    "/uniassist",
+    "UniAssist — A Telegram Assistant for International Students",
+    "UniAssist is a Telegram prototype that uses retrieval-augmented generation to answer international students’ questions from verified university information.",
+  ),
+  other: structuredData({ "@context": schemaContext, ...softwareSchema("uniassist") }),
 };
 
 const problems = [
@@ -39,6 +39,9 @@ const features = [
 ];
 
 function TelegramButton({ label = "Open in Telegram" }: { label?: string }) {
+  if (!telegramBotUrl) {
+    return <a className="button button-primary" href={`mailto:${profile.links.email}?subject=UniAssist%20early%20access`}>Ask about early access</a>;
+  }
   return <a className="button button-primary" href={telegramBotUrl} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a>;
 }
 
@@ -46,7 +49,7 @@ export default function UniAssistPage() {
   return <div className="site-shell ua-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="work" />
     <main className="page-content ua-page" id="main-content">
       <section className="ua-hero" aria-labelledby="ua-title">
-        <p className="eyebrow">A Dey Intelligence project · Telegram bot</p>
+        <p className="eyebrow">A DeyIntelligence project · Telegram bot</p>
         <h1 id="ua-title">University answers you can trust, in Telegram.</h1>
         <p className="ua-lede">UniAssist helps international students get reliable answers about university life, drawn from verified information instead of guesses.</p>
         <div className="hero-actions"><TelegramButton /><a className="text-action" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a></div>

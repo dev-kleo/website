@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
-import { citationMetadata, pageMetadata, paperSchema, schemaContext, serializeJsonLd } from "../../academic-seo";
+import { citationMetadata, pageMetadata, paperSchema, schemaContext, structuredData } from "../../academic-seo";
 import { paperPath, publications, publicationsPath } from "../../publications-data";
 import { researcher, researcherPath } from "../../researcher";
 import { CopyBibtex } from "./CopyBibtex";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
       paper.summary,
       "article",
     ),
-    other: citationMetadata(paper),
+    other: { ...citationMetadata(paper), ...structuredData({ "@context": schemaContext, ...paperSchema(paper) }) },
   };
 }
 
@@ -36,7 +36,6 @@ export default async function PaperPage({ params }: Props) {
 
   return (
     <article className="research">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": schemaContext, ...paperSchema(paper) }) }} />
       <Link className="back-link" href={publicationsPath}>← All publications</Link>
       <header className="research-heading">
         <h1>{paper.title}</h1>

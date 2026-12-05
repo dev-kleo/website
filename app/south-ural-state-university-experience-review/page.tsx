@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unescaped-entities -- Preserve the published article's typography and text. */
-import { organization, person } from "../academic-seo";
+import { organization, person, structuredData } from "../academic-seo";
 import { researcher, researcherPath } from "../researcher";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -9,41 +9,8 @@ import { SiteHeader } from "../SiteHeader";
 import { profile } from "../site-config";
 
 const title = "South Ural State University Experience: My Honest Review";
-const description = "An Indian master's student shares an honest South Ural State University review covering academics, professors, scholarships, Russian life, work, and Chelyabinsk.";
+const description = "An Indian master's student shares an honest South Ural State University review covering classes, professors, scholarships, work, and daily life in Chelyabinsk.";
 const path = "/south-ural-state-university-experience-review";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  keywords: [
-    "South Ural State University experience",
-    "South Ural State University review",
-    "SUSU international student",
-    "study in Chelyabinsk",
-    "master's degree in Russia",
-  ],
-  alternates: { canonical: path },
-  openGraph: {
-    type: "article",
-    url: path,
-    title,
-    description,
-    publishedTime: "2026-09-04",
-    authors: [profile.name],
-    images: [{
-      url: "/images/susu-experience/susu-campus-day.jpeg",
-      width: 1536,
-      height: 1152,
-      alt: "South Ural State University in Chelyabinsk",
-    }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/images/susu-experience/susu-campus-day.jpeg"],
-  },
-};
 
 function Photo({ src, alt, caption, width, height, portrait = false }: { src: string; alt: string; caption: string; width: number; height: number; portrait?: boolean }) {
   return <figure className={`experience-photo${portrait ? " experience-photo-portrait" : ""}`}>
@@ -125,32 +92,65 @@ const faqs = [
   },
 ];
 
-export default function SouthUralExperiencePage() {
-  const url = `${profile.siteUrl}${path}`;
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        headline: title,
-        description,
-        datePublished: "2026-09-04",
-        mainEntityOfPage: url,
-        image: `${profile.siteUrl}/images/susu-experience/susu-campus-day.jpeg`,
-        author: { "@type": "Person", ...person, name: profile.name, url: researcher.canonicalProfileUrl },
-        publisher: { ...organization, "@type": "ResearchOrganization", name: researcher.organization, url: researcher.domain },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
-      },
-    ],
-  };
+const url = `${profile.siteUrl}${path}`;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: title,
+      description,
+      datePublished: "2026-09-04",
+      mainEntityOfPage: url,
+      image: `${profile.siteUrl}/images/susu-experience/susu-campus-day.jpeg`,
+      author: { "@type": "Person", ...person, name: profile.name, url: researcher.canonicalProfileUrl },
+      publisher: { ...organization, "@type": "ResearchOrganization", name: researcher.organization, url: researcher.domain },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+    },
+  ],
+};
 
+export const metadata: Metadata = {
+  title,
+  other: structuredData(schema),
+  description,
+  keywords: [
+    "South Ural State University experience",
+    "South Ural State University review",
+    "SUSU international student",
+    "study in Chelyabinsk",
+    "master's degree in Russia",
+  ],
+  alternates: { canonical: path },
+  openGraph: {
+    type: "article",
+    url: path,
+    title,
+    description,
+    publishedTime: "2026-09-04",
+    authors: [profile.name],
+    images: [{
+      url: "/images/susu-experience/susu-campus-day.jpeg",
+      width: 1536,
+      height: 1152,
+      alt: "South Ural State University in Chelyabinsk",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/susu-experience/susu-campus-day.jpeg"],
+  },
+};
+
+export default function SouthUralExperiencePage() {
   return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="writing & research" />
     <main className="page-content" id="main-content">
       <article className="experience-article">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <Link className="back-link" href="/writing">← Writing &amp; research</Link>
         <header className="experience-header">
           <p className="eyebrow">Personal field note · South Ural State University experience</p>

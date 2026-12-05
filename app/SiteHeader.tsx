@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMark } from "./BrandMark";
+import { researcherPath } from "./researcher";
 import { profile } from "./site-config";
 import { ThemeToggle } from "./ThemeToggle";
 import { WebsiteTranslator } from "./WebsiteTranslator";
 
-const GREETINGS = ["Dey Intelligence", "Hello", "नमस्ते", "নমস্কার", "Привет"];
+const GREETINGS = ["DeyIntelligence", "Hello", "नमस्ते", "নমস্কার", "Привет"];
 
 const MENU = [
   { href: "/#projects", label: "Projects", key: "projects" },
@@ -15,7 +16,7 @@ const MENU = [
   { href: "/#experience", label: "Experience", key: "experience" },
   { href: "/publications", label: "Publications", key: "publications" },
   { href: "/reading", label: "Reading", key: "reading" },
-  { href: "/about", label: "About", key: "about" },
+  { href: researcherPath, label: "About", key: "about" },
   { href: "/#contact", label: "Contact", key: "contact" },
 ];
 
@@ -94,9 +95,9 @@ export function SiteHeader({ active }: { active: string }) {
     <>
       <header className="site-header hdr">
         {home ? (
-          <button type="button" className="wordmark" onClick={onLogo} aria-label="Dey Intelligence"><BrandMark />{wordmark}</button>
+          <button type="button" className="wordmark" onClick={onLogo} aria-label="DeyIntelligence"><BrandMark />{wordmark}</button>
         ) : (
-          <Link className="wordmark" href="/" aria-label="Dey Intelligence, home"><BrandMark /><span className="wordmark-text">Dey Intelligence</span></Link>
+          <Link className="wordmark" href="/" aria-label="DeyIntelligence, home"><BrandMark /><span className="wordmark-text">DeyIntelligence</span></Link>
         )}
         <div className="header-actions">
           <WebsiteTranslator compact />
@@ -110,7 +111,7 @@ export function SiteHeader({ active }: { active: string }) {
 
       {menu && (
         <div id="site-menu" className={`menu-overlay${menuClosing ? " is-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Site menu" ref={menuRef} onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button")) closeMenu(); }}>
-          <div className="menu-top"><span className="menu-brand"><BrandMark dark />Dey Intelligence</span><CloseButton onClick={closeMenu} light controls="site-menu" /></div>
+          <div className="menu-top"><span className="menu-brand"><BrandMark dark />DeyIntelligence</span><CloseButton onClick={closeMenu} light controls="site-menu" /></div>
           <nav className="menu-nav" aria-label="Primary">
             {MENU.map((item, i) => (
               <Link key={item.key} href={item.href} onClick={closeMenuNow} aria-current={item.key === active ? "page" : undefined} style={{ "--i": i } as React.CSSProperties}>

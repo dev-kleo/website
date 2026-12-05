@@ -5,12 +5,14 @@ import { SiteHeader } from "../../SiteHeader";
 import { profile } from "../../site-config";
 import "../save-image-as.css";
 
-const contactEmail = "coffeewithcleoo@gmail.com";
+import { researcher } from "../../researcher";
+
+const contactEmail = researcher.email;
 
 export const metadata = pageMetadata(
   "/save-image-as/privacy",
-  "Privacy Policy – Save Image As PNG | Dey Intelligence",
-  "Save Image As PNG collects nothing and sends nothing. Plain-language privacy policy and permission explanations.",
+  "Privacy Policy – Save Image As PNG | DeyIntelligence",
+  "Read the Save Image As PNG privacy policy, including how the Chrome extension converts images on-device and when it requests access to a specific website.",
 );
 
 const access = [

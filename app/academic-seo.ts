@@ -19,17 +19,19 @@ export function identitySchema(isProfile = false) {
         ...person,
         name: researcher.name,
         alternateName: researcher.alternateNames,
-        url: researcher.canonicalProfileUrl,
+        url: researcher.domain,
+        email: researcher.email,
         jobTitle: researcher.role,
-        disambiguatingDescription: "Independent AI and Computational Economics researcher; founder of DeyIntelligence",
+        disambiguatingDescription: "Independent researcher and software developer behind DeyIntelligence",
         knowsAbout: researcher.topics,
         affiliation: organization,
         sameAs: Object.values(researcher.profiles),
       },
       {
-        "@type": "ResearchOrganization",
+        "@type": "Organization",
         ...organization,
         name: researcher.organization,
+        email: researcher.email,
         url: researcher.domain,
         description: labDescription,
         founder: person,
@@ -49,7 +51,7 @@ export function paperSchema(paper: Publication) {
   const doiUrl = paper.doi ? `https://doi.org/${paper.doi}` : undefined;
   const equivalents = [...new Set([doiUrl, paper.preprintUrl].filter(Boolean))];
   const authors = paper.authors.map((name) =>
-    name === researcher.name ? person : { "@type": "Person", name },
+    ({ "@type": "Person", name, ...(name === researcher.name && person) }),
   );
   return {
     "@type": "ScholarlyArticle",
@@ -57,8 +59,8 @@ export function paperSchema(paper: Publication) {
     url,
     headline: paper.title,
     author: authors.length === 1 ? authors[0] : authors,
-    publisher: organization,
-    abstract: paper.abstract,
+    publisher: { ...organization, "@type": "Organization", name: researcher.organization },
+    abstract: paper.abstract ?? paper.summary,
     datePublished: paper.datePublished,
     ...(doiUrl && {
       identifier: { "@type": "PropertyValue", propertyID: "DOI", value: doiUrl },
@@ -84,6 +86,7 @@ export function pageMetadata(
   description: string,
   type: "website" | "article" | "profile" = "website",
 ): Metadata {
+  url = new URL(url, researcher.domain).href;
   const image = { url: "/og-v2.png", width: 1731, height: 909, alt: "DeyIntelligence" };
   return {
     title,
@@ -106,5 +109,21 @@ export function citationMetadata(paper: Publication): NonNullable<Metadata["othe
     ...(paper.doi && { citation_doi: paper.doi }),
     // Scholar requires an abstract and its PDF to be served from the same directory.
     ...(pdfUrl && new URL(".", pdfUrl).href === new URL(".", pageUrl).href && { citation_pdf_url: pdfUrl.href }),
+  };
+}
+
+// The static export turns this head metadata into a JSON-LD script.
+export function structuredData(data: object): NonNullable<Metadata["other"]> {
+  return { "deyintelligence-jsonld": Buffer.from(serializeJsonLd(data)).toString("base64") };
+}
+
+export function faqSchema(faqs: ReadonlyArray<readonly [string, string]>) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([name, text]) => ({
+      "@type": "Question",
+      name,
+      acceptedAnswer: { "@type": "Answer", text },
+    })),
   };
 }

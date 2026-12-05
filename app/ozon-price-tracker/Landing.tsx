@@ -8,12 +8,12 @@ import "./ozon-price-tracker.css";
 
 export const chromeWebStoreUrl = "https://chromewebstore.google.com/detail/price-tracker-for-ozon-wi/dodppojnnlcmbjeenenmpalmiikkmfkh";
 
-function jsonLd(c: Copy) {
+export function priceTrackerSchema(c: Copy) {
   const url = `${profile.siteUrl}${c.path}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "SoftwareApplication", name: "Price Tracker for Ozon, Wildberries, Yandex Market & AliExpress", alternateName: c.lang === "ru" ? "Price Tracker от Dey Intelligence" : "Ozon Price Tracker", applicationCategory: "BrowserApplication", operatingSystem: "Chrome", description: c.description, url, downloadUrl: chromeWebStoreUrl, inLanguage: c.lang, publisher: { "@type": "Organization", name: profile.brand, url: profile.siteUrl }, author: { "@type": "Person", name: profile.name, url: profile.siteUrl } },
+      { "@type": "SoftwareApplication", name: "Price Tracker for Ozon, Wildberries, Yandex Market & AliExpress", alternateName: c.lang === "ru" ? "Price Tracker от DeyIntelligence" : "Ozon Price Tracker", applicationCategory: "BrowserApplication", operatingSystem: "Chrome", description: c.description, url, downloadUrl: chromeWebStoreUrl, inLanguage: c.lang, publisher: { "@type": "Organization", name: profile.brand, url: profile.siteUrl }, author: { "@type": "Person", name: profile.name, url: profile.siteUrl } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: c.lang === "ru" ? "Главная" : "Home", item: profile.siteUrl },
         { "@type": "ListItem", position: 2, name: c.lang === "ru" ? "Работы" : "Work", item: `${profile.siteUrl}/projects` },
@@ -46,7 +46,6 @@ function PriceChart({ c }: { c: ChartCopy }) {
 
 export function Landing({ c }: { c: Copy }) {
   return <div className="site-shell op-shell" lang={c.lang}><a className="skip-link" href="#main-content">{c.lang === "ru" ? "Перейти к содержимому" : "Skip to content"}</a><div className="op-shared" lang="en"><SiteHeader active="work" /></div>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(c)).replace(/</g, "\\u003c") }} />
     <main className="page-content op-page" id="main-content">
       <section className="op-hero" aria-labelledby="op-title">
         <p className="mono op-kicker"><span className="dot" aria-hidden="true" />{c.kicker}</p>

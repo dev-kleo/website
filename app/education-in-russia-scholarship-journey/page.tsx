@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unescaped-entities -- Preserve the published article's typography and text. */
-import { organization, person } from "../academic-seo";
+import { organization, person, structuredData } from "../academic-seo";
 import { researcher, researcherPath } from "../researcher";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -12,40 +12,6 @@ const title = "My Education in Russia Scholarship Journey";
 const description = "How I received a Russian Government Scholarship, began my master’s degree in Chelyabinsk, and learned what funded study in Russia actually covers.";
 const path = "/education-in-russia-scholarship-journey";
 const publishedAt = "2026-09-12";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  keywords: [
-    "Education in Russia scholarship",
-    "Russian Government Scholarship",
-    "study in Russia scholarship",
-    "international student in Russia",
-    "South Ural State University scholarship",
-  ],
-  alternates: { canonical: path },
-  openGraph: {
-    type: "article",
-    url: path,
-    title,
-    description,
-    publishedTime: publishedAt,
-    modifiedTime: publishedAt,
-    authors: [profile.name],
-    images: [{
-      url: "/images/education-in-russia/scholarship-application.jpg",
-      width: 1536,
-      height: 1024,
-      alt: "International university scholarship application workspace",
-    }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/images/education-in-russia/scholarship-application.jpg"],
-  },
-};
 
 function Photo({ src, alt, caption, width, height, portrait = false }: { src: string; alt: string; caption: string; width: number; height: number; portrait?: boolean }) {
   return <figure className={`experience-photo${portrait ? " experience-photo-portrait" : ""}`}>
@@ -155,33 +121,67 @@ const faqs = [
   },
 ];
 
-export default function EducationInRussiaScholarshipPage() {
-  const url = `${profile.siteUrl}${path}`;
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        headline: title,
-        description,
-        datePublished: publishedAt,
-        dateModified: publishedAt,
-        mainEntityOfPage: url,
-        image: `${profile.siteUrl}/images/education-in-russia/scholarship-application.jpg`,
-        author: { "@type": "Person", ...person, name: profile.name, url: researcher.canonicalProfileUrl },
-        publisher: { ...organization, "@type": "ResearchOrganization", name: researcher.organization, url: researcher.domain },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer.join(" ") } })),
-      },
-    ],
-  };
+const url = `${profile.siteUrl}${path}`;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: title,
+      description,
+      datePublished: publishedAt,
+      dateModified: publishedAt,
+      mainEntityOfPage: url,
+      image: `${profile.siteUrl}/images/education-in-russia/scholarship-application.jpg`,
+      author: { "@type": "Person", ...person, name: profile.name, url: researcher.canonicalProfileUrl },
+      publisher: { ...organization, "@type": "ResearchOrganization", name: researcher.organization, url: researcher.domain },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer.join(" ") } })),
+    },
+  ],
+};
 
+export const metadata: Metadata = {
+  title,
+  other: structuredData(schema),
+  description,
+  keywords: [
+    "Education in Russia scholarship",
+    "Russian Government Scholarship",
+    "study in Russia scholarship",
+    "international student in Russia",
+    "South Ural State University scholarship",
+  ],
+  alternates: { canonical: path },
+  openGraph: {
+    type: "article",
+    url: path,
+    title,
+    description,
+    publishedTime: publishedAt,
+    modifiedTime: publishedAt,
+    authors: [profile.name],
+    images: [{
+      url: "/images/education-in-russia/scholarship-application.jpg",
+      width: 1536,
+      height: 1024,
+      alt: "International university scholarship application workspace",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/education-in-russia/scholarship-application.jpg"],
+  },
+};
+
+export default function EducationInRussiaScholarshipPage() {
   return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="writing & research" />
     <main className="page-content" id="main-content">
       <article className="experience-article">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <Link className="back-link" href="/writing">← Writing &amp; research</Link>
         <header className="experience-header">
           <p className="eyebrow">Education in Russia · Scholarship journey</p>

@@ -5,7 +5,7 @@ import { SiteHeader } from "../../SiteHeader";
 import { profile } from "../../site-config";
 import "../flappy-bird.css";
 
-const socialMetadata = pageMetadata("/flappy-bird/privacy", "Privacy Policy – Flappy Bird | Dey Intelligence", "Flappy Bird works fully offline, requests no permissions and collects no personal data. Plain-language privacy policy.");
+const socialMetadata = pageMetadata("/flappy-bird/privacy", "Privacy Policy – Flappy Bird | DeyIntelligence", "Read the privacy policy for DeyIntelligence’s Flappy Bird Android app, including how it works offline, stores scores on-device, and handles permissions.");
 
 export const metadata = {
   ...socialMetadata,

@@ -17,7 +17,7 @@ export function LoadingIntro() {
       <div className="loader-panel loader-top" />
       <div className="loader-panel loader-bottom" />
       <div className="mono pct" />
-      <div className="loader-word">Dey Intelligence</div>
+      <div className="loader-word">DeyIntelligence</div>
     </div>
   );
 }

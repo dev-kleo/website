@@ -1,18 +1,25 @@
-# Price Tracker for Ozon, Wildberries & Yandex Market
+# DeyIntelligence
 
-> A Chrome extension that saves product prices over time, shows price history as a chart, and flags when a target price is reached. Supports Ozon, Wildberries and Yandex Market. Price history is stored locally in the browser; no account is required. Built by Abhishek Dey (Dey Intelligence).
+> Abhishek Dey is an independent AI researcher and software developer operating under DeyIntelligence. He studies Retrieval-Augmented Generation (RAG) evaluation and agentic AI in higher education, and builds local-first, privacy-focused software.
 
-## Pages
+## Site sections
 
-- [Ozon Price Tracker (English)](https://deyintelligence.com/ozon-price-tracker): product overview, how it works, features, comparison with cloud trackers, FAQ
-- [Отслеживание цен на Ozon, Wildberries и Яндекс Маркете (Русский)](https://deyintelligence.com/ru/ozon-price-tracker): the same page in Russian
-- [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/ozon-price-tracker/dodppojnnlcmbjeenenmpalmiikkmfkh)
+- [Research](https://deyintelligence.com/research): Read about RAG evaluation, oversight of agentic AI in higher education, and computational economics.
+- [Publications](https://deyintelligence.com/publications): Find papers, preprints, abstracts, citations, and public PDFs where available.
+- [Projects](https://deyintelligence.com/projects): Explore local-first Chrome extensions and the UniAssist Telegram research prototype.
+- [About](https://deyintelligence.com/about): Opens the canonical researcher profile, which covers Abhishek Dey’s biography and academic background.
+- [Contact](https://deyintelligence.com/#contact): Find the contact details for research and collaboration inquiries.
 
-## Key facts
+## Profiles and contact
 
-- Supported stores: Ozon, Wildberries, Yandex Market
-- Browser: Google Chrome (Manifest V3 extension)
-- Features: price history chart, target-price alerts, folders, group charts, out-of-stock status, JSON backup (export and import)
-- Data: stored locally in the browser (IndexedDB); no account required
-- Developer: Abhishek Dey, https://deyintelligence.com
-- Contact: hello.deyabhishek@gmail.com
+- Email: hello.deyabhishek@gmail.com
+- [GitHub](https://github.com/dev-kleo): Software and research repositories.
+- [ORCID](https://orcid.org/0009-0007-4913-7090): Researcher identifier.
+- [Google Scholar](https://scholar.google.com/citations?user=Pfq6JasAAAAJ): Academic citations and publications.
+- [OSF](https://osf.io/2gdhc/): Research profile.
+- [EdArXiv preprint](https://doi.org/10.35542/osf.io/va5pz_v1): Preprint on agentic AI governance in higher education.
+- [OpenHighlights on the Chrome Web Store](https://chromewebstore.google.com/detail/lblgdcjmhddgpphgbpihphfnnmagnmhk): Local-first reading and annotation library.
+- [Ozon Price Tracker on the Chrome Web Store](https://chromewebstore.google.com/detail/ozon-price-tracker/dodppojnnlcmbjeenenmpalmiikkmfkh): Local price history and target alerts.
+- [Save Image As PNG on the Chrome Web Store](https://chromewebstore.google.com/detail/ghmmpjlfacblejdpglabgonjpkplogkh): On-device image conversion.
+
+<!-- TODO: Add a shared Chrome Web Store publisher profile and a SocArXiv profile if available. -->

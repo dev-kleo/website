@@ -1,4 +1,5 @@
-# Preserve the former server-side redirect for the article's old nested URL.
+# Redirect legacy nested article URLs.
+/writing/education-in-russia-scholarship-journey /education-in-russia-scholarship-journey 308
 /writing/south-ural-state-university-experience-review /south-ural-state-university-experience-review 308
 
 # Writing & Research index was replaced by Publications.
@@ -7,6 +8,12 @@
 # Consolidate the former About page into the canonical researcher profile.
 /about /abhishek-dey 301
 
-# Preserve links to the former research index, paper pages, and PDFs.
-/research /publications 301
+# Preserve links to former paper pages and PDFs.
 /research/* /publications/:splat 301
+
+# Consolidate old project detail URLs into the published product pages.
+/projects/flappy-bird /flappy-bird 301
+/projects/uniassist /uniassist 301
+/projects/save-image-as /save-image-as 301
+/projects/ozon-price-tracker /ozon-price-tracker 301
+/projects/openhighlights /openhighlights 301

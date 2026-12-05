@@ -12,8 +12,8 @@ import { experience, profile } from "../site-config";
 
 export const metadata = pageMetadata(
   "/classic",
-  "Dey Intelligence — Abhishek Dey, AI Engineer",
-  profile.description,
+  "Abhishek Dey’s Portfolio | DeyIntelligence Classic",
+  "Browse the classic portfolio of Abhishek Dey, with selected software projects, an academic and professional timeline, and links to independent AI research.",
 );
 
 export default function Home() {

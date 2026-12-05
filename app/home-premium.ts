@@ -73,7 +73,7 @@ section.block .wrap{padding-top:128px;padding-bottom:128px}
 .span2{grid-column:span 2;min-width:0}
 h2.h{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:48px;line-height:1.08;letter-spacing:-.02em}
 .list{border-top:1px solid var(--line)}
-.row .t{font-family:'Newsreader',Georgia,serif;font-size:24px;line-height:1.3;max-width:560px}
+.row .t{font-weight:400;font-family:'Newsreader',Georgia,serif;font-size:24px;line-height:1.3;max-width:560px}
 .row .s{margin-top:8px;font-size:15px;color:var(--muted);max-width:560px;line-height:1.5}
 .row .r{font-size:14px;color:var(--muted)}
 .intro{margin-bottom:48px;font-size:18px;line-height:1.65;color:var(--muted);max-width:640px}
@@ -155,14 +155,14 @@ html{scroll-behavior:auto}
 const projectCards = projects
   .map((project) => {
     const tags = [project.technologies[0], project.status].filter(Boolean).join(" · ");
-    return `<a class="card" href="${esc(project.href ?? `/projects/${project.slug}`)}"><div><div class="tag mono">${esc(tags)}</div><div class="n">${esc(project.name)}</div><p>${esc(project.summary)}</p></div><div class="go">View project &rarr;</div></a>`;
+    return `<a class="card" href="${esc(project.href ?? `/projects/${project.slug}`)}"><div><div class="tag mono">${esc(tags)}</div><h3 class="n">${esc(project.name)}</h3><p>${esc(project.summary)}</p></div><div class="go">View project &rarr;</div></a>`;
   })
   .join("\n");
 
 const postRows = blogPosts
   .map(
     (post) =>
-      `<a class="row" href="${esc(post.href ?? `/writing/${post.slug}`)}"><div><div class="t">${esc(post.title)}</div></div><div class="r mono">${esc(month(post.publishedAt))}</div></a>`,
+      `<a class="row" href="${esc(post.href ?? `/writing/${post.slug}`)}"><div><h3 class="t">${esc(post.title)}</h3></div><div class="r mono">${esc(month(post.publishedAt))}</div></a>`,
   )
   .join("\n");
 
@@ -232,9 +232,9 @@ ${menuHtml}
 <div class="grid-bg" aria-hidden="true"></div>
 <div class="wrap">
 <p class="hero-in mono eyebrow-line" style="margin:0 0 28px;font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:500"><span class="dot" aria-hidden="true"></span><span class="type">seeking phd positions &middot; 2027</span><span class="caret" aria-hidden="true"></span></p>
-<h1 class="hero-in d1">Independent AI &amp; computational economics research.</h1>
-<p class="lede hero-in d2"><b><a href="${researcherPath}">${esc(researcher.name)}</a></b> is the founder and lead researcher at ${esc(researcher.organization)}, an independent research studio.</p>
-<div class="cta hero-in d3"><a class="btn-dark" href="${publicationsPath}">Browse publications</a><a class="btn-line" href="${researcherPath}">Researcher profile</a></div>
+<h1 class="hero-in d1">Independent research and software development.</h1>
+<p class="lede hero-in d2"><b><a href="${researcherPath}">${esc(researcher.name)}</a></b> is an independent researcher and software developer behind DeyIntelligence who studies retrieval-augmented generation (RAG) evaluation and agentic AI in higher education and builds local-first AI tools and privacy-focused browser extensions.</p>
+<div class="cta hero-in d3"><a class="btn-dark" href="${publicationsPath}">Browse publications</a><a class="btn-line" href="/research">Research overview</a></div>
 <div class="links mono hero-in d4"><a class="link-arrow" href="${esc(profile.links.orcid)}">ORCID ${esc(researcher.profiles.orcid.split("/").pop() ?? "")} &#8599;</a><a class="link-arrow" href="${esc(profile.links.github)}">GitHub &#8599;</a><a class="link-arrow" href="${esc(profile.links.linkedin)}">LinkedIn &#8599;</a><a class="link-arrow" href="mailto:${esc(profile.links.email)}">Email &#8599;</a></div>
 <div class="strip hero-in d4">
 <div><div class="k mono">Degree</div><div class="v">MSc Economics (International Business)<br><span>South Ural State University, 2025&ndash;2027</span></div></div>
@@ -246,8 +246,8 @@ ${menuHtml}
 </section>
 
 <section class="block" id="film"><div class="wrap"><div class="ad reveal">
-<video aria-label="Dey Intelligence ad, 15 seconds" poster="/media/poster.jpg" playsinline preload="metadata"><source src="/media/dey-ad-1080p.webm" type="video/webm"><source src="/media/dey-ad.mp4" type="video/mp4"></video>
-<button type="button" class="ad-play" aria-label="Play Dey Intelligence ad, 15 seconds"><span><svg width="26" height="30" viewBox="0 0 26 30" fill="currentColor" aria-hidden="true"><path d="M0 0l26 15L0 30z"/></svg></span></button>
+<video aria-label="DeyIntelligence ad, 15 seconds" poster="/media/poster.jpg" playsinline preload="metadata"><source src="/media/dey-ad-1080p.webm" type="video/webm"><source src="/media/dey-ad.mp4" type="video/mp4"></video>
+<button type="button" class="ad-play" aria-label="Play DeyIntelligence ad, 15 seconds"><span><svg width="26" height="30" viewBox="0 0 26 30" fill="currentColor" aria-hidden="true"><path d="M0 0l26 15L0 30z"/></svg></span></button>
 </div></div></section>
 
 <section class="projects" id="projects"><div class="wrap">
@@ -265,7 +265,7 @@ ${projectCards}
 ${postRows}
 </div>
 ${shelf}
-<p style="margin-top:32px;font-size:15px;font-weight:500"><a class="link-arrow" href="/writing">All writing &rarr;</a></p>
+<p style="margin-top:32px;font-size:15px;font-weight:500"><a class="link-arrow" href="${publicationsPath}">All publications &rarr;</a></p>
 </div>
 </div></div></section>
 

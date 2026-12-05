@@ -1,4 +1,4 @@
-# Dey Intelligence Website
+# DeyIntelligence Website
 
 Personal website and portfolio for Abhishek Dey, built with
 [vinext](https://github.com/cloudflare/vinext), Next.js, and optional
@@ -61,7 +61,7 @@ export default async function Home() {
 ## Useful Commands
 
 - `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
+- `npm run build`: build the static Next.js export
 - `npm test`: run the production build
 - `npm run db:generate`: generate Drizzle migrations after schema changes
 
@@ -102,3 +102,11 @@ and license information when republishing a PDF.
 Edit the academic profiles and research topics in `app/researcher.ts`.
 Run `npm run build` followed by `node tests/rendered-html.test.mjs` to
 audit the exported pages.
+
+## Production crawler access
+
+The export generates `out/robots.txt` and `out/sitemap.xml`. For
+`deyintelligence.com`, disable Cloudflare’s managed `robots.txt` if it inserts
+crawler blocks, and check the zone’s AI Crawl Control and security rules for
+the six explicitly allowed crawlers. Verify the public `/robots.txt` and
+crawler responses after deploying.

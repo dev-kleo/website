@@ -1,3 +1,4 @@
+import { structuredData } from "../academic-seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,14 +16,6 @@ const description = "Flappy Bird is a one-tap arcade game for Android: guide the
 const pageUrl = `${profile.siteUrl}/flappy-bird`;
 const ogImage = "/images/flappy-bird/og.png";
 
-export const metadata: Metadata = {
-  title: `${title} | Dey Intelligence`,
-  description,
-  alternates: { canonical: "/flappy-bird" },
-  openGraph: { type: "website", siteName: profile.brand, title, description, url: "/flappy-bird", images: [{ url: ogImage, width: 1200, height: 630, alt: "Flappy Bird app icon next to a screenshot of the main menu" }] },
-  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
-};
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["SoftwareApplication", "VideoGame"],
@@ -37,6 +30,15 @@ const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "RUB" },
   author: { "@type": "Organization", name: profile.brand, url: profile.siteUrl },
   ...(rustoreUrl ? { installUrl: rustoreUrl, sameAs: [rustoreUrl] } : {}),
+};
+
+export const metadata: Metadata = {
+  title: `${title} | DeyIntelligence`,
+  description,
+  other: structuredData(jsonLd),
+  alternates: { canonical: "/flappy-bird" },
+  openGraph: { type: "website", siteName: profile.brand, title, description, url: "/flappy-bird", images: [{ url: ogImage, width: 1200, height: 630, alt: "Flappy Bird app icon next to a screenshot of the main menu" }] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
 const screenshots = [
@@ -66,11 +68,10 @@ const built = [
 
 export default function FlappyBirdPage() {
   return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="work" />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <main className="page-content fb-page" id="main-content">
       <section className="fb-hero">
         <div>
-          <p className="eyebrow">A Dey Intelligence product · Android game</p>
+          <p className="eyebrow">A DeyIntelligence product · Android game</p>
           <div className="fb-title">
             <Image className="fb-icon" src="/images/flappy-bird/icon-192.webp" width={192} height={192} alt="Flappy Bird app icon: a round yellow bird with a red crest on a blue sky" priority />
             <h1>Flappy Bird</h1>

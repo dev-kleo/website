@@ -7,7 +7,7 @@ import { blogPosts } from "./writing-data";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["/", researcherPath, publicationsPath, ...publications.map(({ slug }) => paperPath(slug)), "/projects", "/reading", "/openhighlights", "/ozon-price-tracker", "/ru/ozon-price-tracker", "/uniassist", "/save-image-as", "/save-image-as/privacy", "/flappy-bird", "/flappy-bird/privacy", "/flappy-bird/privacy/ru", ...projects.filter((project) => !project.href).map((project) => `/projects/${project.slug}`)];
+  const staticRoutes = ["/", "/research", researcherPath, publicationsPath, ...publications.map(({ slug }) => paperPath(slug)), "/projects", "/reading", "/openhighlights", "/ozon-price-tracker", "/ru/ozon-price-tracker", "/uniassist", "/save-image-as", "/save-image-as/privacy", "/flappy-bird", "/flappy-bird/privacy", "/flappy-bird/privacy/ru", ...projects.filter((project) => !project.href).map((project) => `/projects/${project.slug}`)];
   const articles = blogPosts.map((post) => ({ url: `${researcher.domain}${post.href ?? `/writing/${post.slug}`}`, lastModified: new Date(post.updatedAt ?? post.publishedAt) }));
   return [...staticRoutes.map((route) => ({ url: `${researcher.domain}${route}` })), ...articles];
 }

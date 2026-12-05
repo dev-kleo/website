@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { identitySchema, pageMetadata, serializeJsonLd } from "../academic-seo";
+import { identitySchema, pageMetadata, structuredData } from "../academic-seo";
 import { publicationsPath } from "../publications-data";
 import { researcher, researcherBackground, researcherBio, researcherSubtitle } from "../researcher";
 
-export const metadata = pageMetadata(
+export const metadata = { ...pageMetadata(
   researcher.canonicalProfileUrl,
   "Abhishek Dey — AI & Computational Economics Researcher | DeyIntelligence",
-  researcherBio,
+  "Read Abhishek Dey’s biography, research interests in RAG evaluation and agentic AI, and work on local-first software and browser extensions at DeyIntelligence.",
   "profile",
-);
+), other: structuredData(identitySchema(true)) };
 
 export default function ResearcherPage() {
   const { name, alternateNames, topics, profiles } = researcher;
@@ -20,7 +20,6 @@ export default function ResearcherPage() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <SiteHeader active="researcher" />
       <main className="page-content about-content" id="main-content">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(identitySchema(true)) }} />
         <header className="about-hero">
           <p className="eyebrow">{researcher.organization}</p>
           <h1>{name}</h1>
@@ -34,7 +33,7 @@ export default function ResearcherPage() {
         </section>
         <section className="about-section">
           <h2>Research areas</h2>
-          <ul>{topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
+          <ul>{[...topics, "Computational Economics", "Higher Education Technology"].map((topic) => <li key={topic}>{topic}</li>)}</ul>
           <Link className="back-link" href={publicationsPath}>Explore papers and preprints →</Link>
         </section>
         <section className="about-section">

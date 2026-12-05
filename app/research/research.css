@@ -1,0 +1,30 @@
+.research {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) 0;
+}
+.research-heading { margin-bottom: 2rem; }
+.research h1 {
+  margin: .5rem 0 1rem;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.research h2 { margin: 0 0 .6rem; }
+.research section { margin-top: 2rem; padding: 0; }
+.research p { line-height: 1.7; }
+.research .research-meta { color: var(--text-muted); font-size: .9rem; }
+.research-list { margin: 0; padding: 0; list-style: none; }
+.research-list li { padding: 1.25rem 0; border-top: 1px solid var(--border); }
+.research-list summary { width: fit-content; cursor: pointer; }
+.research a { text-decoration: underline; text-underline-offset: .2em; }
+.research-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .75rem 0; }
+.research-links .pub-badge {
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  padding: .2rem .5rem;
+  overflow-wrap: anywhere;
+}
+.research-citation { overflow: auto; margin: .75rem 0; padding: 1rem; border: 1px solid var(--border); }
+.research .pub-link { padding: .35rem .65rem; border: 1px solid var(--border); border-radius: .4rem; cursor: pointer; }
+.research-copy-status { margin-inline-start: .6rem; }

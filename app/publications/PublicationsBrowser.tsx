@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { profile } from "../site-config";
-import { LINK_LABELS, publications, type Publication } from "../publications-data";
+import { LINK_LABELS, paperPath, publications, type Publication } from "../publications-data";
 
 type Key = "applications" | "domains" | "methods";
 type Sel = Record<Key, string[]>;
@@ -65,7 +65,7 @@ export function PublicationsBrowser() {
   };
 
   const cite = async (p: Publication) => {
-    try { await navigator.clipboard.writeText(p.bibtex ?? ""); setCited(p.id); setTimeout(() => setCited(""), 1800); } catch { /* clipboard blocked */ }
+    try { await navigator.clipboard.writeText(p.bibtex ?? ""); setCited(p.slug); setTimeout(() => setCited(""), 1800); } catch { /* clipboard blocked */ }
   };
 
   const list = results.length === 0 ? (
@@ -75,11 +75,11 @@ export function PublicationsBrowser() {
       <h3>{y}</h3>
       <ol>
         {results.filter((p) => p.year === y).map((p) => (
-          <li key={p.id} className="pub-item">
-            <h4>{p.title}</h4>
+          <li key={p.slug} className="pub-item">
+            <h4><a href={paperPath(p.slug)}>{p.title}</a></h4>
             <Authors names={p.authors} />
             <p className="pub-meta"><span className="pub-badge">{p.status}</span>{(p.venue || p.statusNote) && <span className="pub-venue">{p.venue && (p.venueUrl ? <a href={p.venueUrl}>{p.venue}</a> : p.venue)}{p.venue && p.statusNote && " · "}{p.statusNote && `Submitted to ${p.statusNote}`}</span>}</p>
-            {p.abstract && <p className="pub-abstract">{p.abstract}</p>}
+            <p className="pub-abstract">{p.summary}</p>
             {(p.applications.length + p.domains.length + p.methods.length > 0) && <p className="pub-tags">
               {p.applications.map((t) => <span className="pub-tag t-app" key={t}>{t}</span>)}
               {p.domains.map((t) => <span className="pub-tag t-dom" key={t}>{t}</span>)}
@@ -87,7 +87,7 @@ export function PublicationsBrowser() {
             </p>}
             {(p.bibtex || Object.values(p.links ?? {}).some(Boolean)) && <p className="pub-links">
               {(Object.keys(LINK_LABELS) as (keyof typeof LINK_LABELS)[]).map((k) => p.links?.[k] && <a key={k} href={p.links[k]} target="_blank" rel="noopener">{LINK_LABELS[k]}</a>)}
-              {p.bibtex && <button type="button" className="pub-link" onClick={() => cite(p)}>{cited === p.id ? "Copied" : "Cite"}</button>}
+              {p.bibtex && <button type="button" className="pub-link" onClick={() => cite(p)}>{cited === p.slug ? "Copied" : "Cite"}</button>}
             </p>}
           </li>
         ))}

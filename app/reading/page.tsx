@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../academic-seo";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { currentlyReading, finishedBooks } from "../reading-data";
 
-export const metadata: Metadata = {
-  title: "Reading — Dey Intelligence",
-  description: "Books Abhishek Dey is currently reading and has recently finished.",
-  alternates: { canonical: "/reading" },
-  openGraph: { url: "/reading" },
-};
+export const metadata = pageMetadata(
+  "/reading",
+  "Reading — Dey Intelligence",
+  "Books Abhishek Dey is currently reading and has recently finished.",
+);
 
 export default function ReadingPage() {
   return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="reading" />

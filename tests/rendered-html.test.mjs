@@ -2,38 +2,106 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const root = new URL("../", import.meta.url);
+const output = new URL("../out/", import.meta.url);
+const domain = "https://deyintelligence.com";
+const person = `${domain}/abhishek-dey#person`;
+const organization = `${domain}/#organization`;
+const read = (file) => readFile(new URL(file, output), "utf8");
 
-test("portfolio source contains project routes and no placeholder hrefs", async () => {
-  const [home, header, projects, config] = await Promise.all([
-    readFile(new URL("app/page.tsx", root), "utf8"),
-    readFile(new URL("app/SiteHeader.tsx", root), "utf8"),
-    readFile(new URL("app/projects-data.ts", root), "utf8"),
-    readFile(new URL("app/site-config.ts", root), "utf8"),
-  ]);
-  assert.match(home, /HomeShowcase/);
-  assert.doesNotMatch(`${home}\n${header}`, /href=["']#["']/);
-  assert.match(projects, /Ozon Price Tracker/);
-  assert.match(projects, /UniAssist/);
-  assert.match(config, /siteUrl: process\.env\.NEXT_PUBLIC_SITE_URL \?\? "https:\/\/deyintelligence\.com"/);
-  assert.match(config, /github: "https:\/\/github\.com\/dev-kleo"/);
-});
-test("publications page uses the browser component", async () => {
-  const page = await readFile(new URL("app/publications/page.tsx", root), "utf8");
-  assert.match(page, /<PublicationsBrowser/);
-});
-
-test("publication links are real, specific URLs", async () => {
-  const { publications } = await import("../app/publications-data.ts");
-  const bad = (url) => {
-    try {
-      const u = new URL(url);
-      return u.protocol !== "https:" || /(^|\.)example\.(com|org|net)$/.test(u.hostname) || (u.pathname === "/" && !u.search && !u.hash);
-    } catch { return true; }
-  };
-  for (const p of publications) {
-    const urls = [...(p.venueUrl !== undefined ? [["venueUrl", p.venueUrl]] : []), ...Object.entries(p.links ?? {})];
-    for (const [key, url] of urls) assert.ok(!bad(url), `${p.id}.${key} is empty, example.com or a bare homepage: "${url}"`);
-    assert.ok(["Preprint", "Under review", "In preparation", "Published"].includes(p.status), `${p.id} has an invalid status`);
+function metadata(html) {
+  const head = html.match(/<head>(.*?)<\/head>/s)?.[1];
+  assert.ok(head);
+  const metas = new Map(
+    Array.from(head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"\s*\/?>/g),
+      ([, name, content]) => [name, content]),
+  );
+  for (const tag of ["og:title", "og:description", "og:url", "og:type", "twitter:card", "twitter:title", "twitter:description"]) {
+    assert.ok(metas.get(tag), `Missing ${tag}`);
   }
+  assert.ok(head.includes(`<link rel="canonical" href="${metas.get("og:url")}"`));
+  return metas;
+}
+
+function readSchema(html) {
+  const script = html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+  assert.ok(script);
+  return JSON.parse(script[1]);
+}
+
+test("homepage and researcher profile share the canonical academic identity", async () => {
+  for (const file of ["index.html", "abhishek-dey.html"]) {
+    const html = await read(file);
+    metadata(html);
+    const schema = readSchema(html);
+    const byId = Object.fromEntries(schema["@graph"].map((item) => [item["@id"], item]));
+    assert.equal(byId[person].name, "Abhishek Dey");
+    assert.deepEqual(byId[person].alternateName, ["Дей Абхишек"]);
+    assert.equal(byId[person].affiliation["@id"], organization);
+    assert.equal(byId[organization].founder["@id"], person);
+    assert.equal(byId[person].sameAs.length, 4);
+    if (file === "index.html") {
+      for (const path of ["/abhishek-dey", "/research", "/projects"]) {
+        assert.ok(html.includes(`href="${path}"`));
+      }
+    }
+  }
+});
+
+test("exported paper pages have canonical metadata, bylines, and crawlable citations", async () => {
+  const index = await read("research.html");
+  metadata(index);
+  const slugs = [...new Set(Array.from(index.matchAll(/href="\/research\/([^"/]+)"/g), ([, slug]) => slug))];
+  assert.ok(slugs.length > 0);
+  const sitemap = await read("sitemap.xml");
+  for (const path of ["/", "/abhishek-dey", "/research", ...slugs.map((slug) => `/research/${slug}`)]) {
+    assert.ok(sitemap.includes(`<loc>${domain}${path}</loc>`));
+  }
+
+  for (const slug of slugs) {
+    const html = await read(`research/${slug}.html`);
+    const meta = metadata(html);
+    assert.ok(meta.get("citation_title"));
+    assert.equal(meta.get("citation_author"), "Abhishek Dey");
+    const schema = readSchema(html);
+    assert.equal(schema["@type"], "ScholarlyArticle");
+    assert.equal(schema.author["@id"], person);
+    assert.equal(schema.publisher["@id"], organization);
+    assert.ok(html.includes("Copy BibTeX"));
+    const citationDate = meta.get("citation_publication_date") ?? meta.get("citation_online_date") ?? "";
+    assert.match(citationDate, /^\d{4}(?:\/\d{2}\/\d{2})?$/);
+    if (schema.datePublished) {
+      assert.equal(meta.get("citation_publication_date"), schema.datePublished.replaceAll("-", "/"));
+    }
+    const doi = meta.get("citation_doi");
+    if (doi) {
+      assert.match(doi, /^10\.\d{4,9}\/\S+$/);
+      assert.equal(schema.identifier.value, `https://doi.org/${doi}`);
+      assert.ok(schema.sameAs.includes(schema.identifier.value));
+    }
+    const bibtex = html.match(/<pre[^>]*><code>([\s\S]*?)<\/code><\/pre>/)?.[1];
+    assert.ok(bibtex);
+    assert.ok(bibtex.startsWith(`@${schema.datePublished ? "misc" : "unpublished"}{${slug},`));
+    assert.ok(bibtex.includes("author = {Abhishek Dey}"));
+    assert.ok(bibtex.includes(`year = {${citationDate.slice(0, 4)}}`));
+    assert.ok(!doi || bibtex.includes(`doi = {${doi}}`));
+    for (const acronym of schema.headline.match(/\b(?:AI|RAG|LLMs?)\b/g) ?? []) {
+      assert.ok(bibtex.includes(`{${acronym}}`));
+    }
+    const pdf = meta.get("citation_pdf_url");
+    if (pdf) {
+      assert.equal(new URL(".", pdf).href, `${domain}/research/`);
+      const bytes = await readFile(new URL(new URL(pdf).pathname.slice(1), output));
+      assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
+    }
+  }
+  const robots = await read("robots.txt");
+  assert.match(robots, /Allow: \//);
+  assert.ok(robots.includes(`Sitemap: ${domain}/sitemap.xml`));
+});
+
+test("legacy publications view links to the paper pages and real external sources", async () => {
+  const html = await read("publications.html");
+  metadata(html);
+  assert.ok(html.includes('href="/research/rag-assistants-higher-education"'));
+  assert.doesNotMatch(html, /href="(?:|https:\/\/example\.(?:com|org|net)[^"]*)"/);
 });

@@ -1,17 +1,19 @@
+import { researcher, researcherPath } from "./researcher";
+
 export const profile = {
-  name: "Abhishek Dey",
+  name: researcher.name,
   brand: "Dey Intelligence",
   role: "AI Engineer & Product Builder",
   description: "Portfolio of Abhishek Dey, an AI engineer and product builder creating reliable AI systems, developer tools, and research-driven software.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://deyintelligence.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? researcher.domain,
   currentFocusUpdated: "September 1, 2026",
   links: {
-    github: "https://github.com/dev-kleo",
+    github: researcher.profiles.github,
     linkedin: "https://www.linkedin.com/in/abhishekdeyint",
     email: "hello.deyabhishek@gmail.com",
     phone: "+79128083769",
-    orcid: "https://orcid.org/0009-0007-4913-7090",
-    scholar: "https://scholar.google.com/citations?hl=ru&user=Pfq6JasAAAAJ" as string | undefined,
+    orcid: researcher.profiles.orcid,
+    scholar: researcher.profiles.scholar,
     resume: undefined,
   },
 } as const;
@@ -47,6 +49,8 @@ export const experience = [
 ] as const;
 
 export const navigationItems = [
+  { href: "/research", label: "Research" },
+  { href: researcherPath, label: "Abhishek Dey" },
   { href: "/projects", label: "Projects" },
   ...(hasWriting ? [{ href: "/publications", label: "Publications" }] : []),
   ...(hasReading ? [{ href: "/reading", label: "Reading" }] : []),

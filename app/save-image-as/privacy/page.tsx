@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../academic-seo";
 import Link from "next/link";
 import { SiteFooter } from "../../SiteFooter";
 import { SiteHeader } from "../../SiteHeader";
@@ -7,11 +7,11 @@ import "../save-image-as.css";
 
 const contactEmail = "coffeewithcleoo@gmail.com";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy – Save Image As PNG | Dey Intelligence",
-  description: "Save Image As PNG collects nothing and sends nothing. Plain-language privacy policy and permission explanations.",
-  alternates: { canonical: "/save-image-as/privacy" },
-};
+export const metadata = pageMetadata(
+  "/save-image-as/privacy",
+  "Privacy Policy – Save Image As PNG | Dey Intelligence",
+  "Save Image As PNG collects nothing and sends nothing. Plain-language privacy policy and permission explanations.",
+);
 
 const access = [
   ["The page you are on", "Only after you click the toolbar icon, use the right-click menu or press the shortcut (Chrome’s activeTab). Nothing runs on pages in the background.", "To find the image you point at, or list the images on the page."],

@@ -4,13 +4,15 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMark } from "./BrandMark";
 import { profile } from "./site-config";
+import { researcherPath } from "./researcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { WebsiteTranslator } from "./WebsiteTranslator";
 
 const GREETINGS = ["Dey Intelligence", "Hello", "नमस्ते", "নমস্কার", "Привет"];
 
 const MENU = [
-  { href: "/#research", label: "Research", key: "research" },
+  { href: "/research", label: "Research", key: "research" },
+  { href: researcherPath, label: "Abhishek Dey", key: "researcher" },
   { href: "/#projects", label: "Projects", key: "projects" },
   { href: "https://play.deyintelligence.com/", label: "Play", key: "play" },
   { href: "/#experience", label: "Experience", key: "experience" },

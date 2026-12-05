@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../academic-seo";
 import Link from "next/link";
 import { SiteFooter } from "../../SiteFooter";
 import { SiteHeader } from "../../SiteHeader";
 import { profile } from "../../site-config";
 import "../flappy-bird.css";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy – Flappy Bird | Dey Intelligence",
-  description: "Flappy Bird works fully offline, requests no permissions and collects no personal data. Plain-language privacy policy.",
+const socialMetadata = pageMetadata("/flappy-bird/privacy", "Privacy Policy – Flappy Bird | Dey Intelligence", "Flappy Bird works fully offline, requests no permissions and collects no personal data. Plain-language privacy policy.");
+
+export const metadata = {
+  ...socialMetadata,
   alternates: { canonical: "/flappy-bird/privacy", languages: { en: "/flappy-bird/privacy", ru: "/flappy-bird/privacy/ru" } },
-  openGraph: { url: "/flappy-bird/privacy" },
+  openGraph: { ...socialMetadata.openGraph },
 };
 
 export default function FlappyBirdPrivacyPage() {

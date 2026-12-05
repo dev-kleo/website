@@ -62,7 +62,7 @@ export default async function Home() {
 
 - `npm run dev`: start local development
 - `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
+- `npm test`: run the production build
 - `npm run db:generate`: generate Drizzle migrations after schema changes
 
 ## Cloudflare Pages
@@ -87,8 +87,18 @@ optional build-time override and should be `https://deyintelligence.com` if set.
 
 ## Adding a publication
 
-Add an object to `publications` in `app/publications-data.ts` (fields are typed;
-see the placeholder entries, ids starting `placeholder-`). The `/publications`
-filters, counts and JSON-LD are derived from that file. "Abhishek Dey" is bolded
-automatically. Tokens (colors, fonts, width) live at the top of
-`app/publications/publications.css`.
+Add a record to `app/publications-data.ts` with a stable slug, title, authors,
+summary, and research categories. Once a version is public, add its full
+abstract, publication date, venue, DOI, and verified preprint, PDF and code
+links as available. BibTeX is generated from the record unless you provide an
+override. Both publication indexes, the paper pages, and the sitemap use this
+list.
+
+For Google Scholar, put an authorized PDF in `public/research/` and set
+`pdfUrl` to `/research/<filename>.pdf`. The paper page includes
+`citation_pdf_url` when the PDF is in the same URL directory. Add the source
+and license information when republishing a PDF.
+
+Edit the academic profiles and research topics in `app/researcher.ts`.
+Run `npm run build` followed by `node tests/rendered-html.test.mjs` to
+audit the exported pages.

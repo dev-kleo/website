@@ -1,5 +1,5 @@
 import { projects } from "./projects-data";
-import { academicPapers } from "./writing-data";
+import { paperPath, publications } from "./publications-data";
 
 export type CardItem = {
   id: string;
@@ -22,32 +22,32 @@ export type CardItem = {
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const isPublic = (href: string) => /^https?:\/\//.test(href);
 
 function splitTitle(title: string) {
   const match = title.match(/^(.*?)(?::|\s—\s)\s*(.+)$/);
   return match ? { head: match[1].trim(), tail: match[2].trim() } : { head: title, tail: "" };
 }
 
-export const researchCards: CardItem[] = academicPapers.map((paper, i) => {
+export const researchCards: CardItem[] = publications.map((paper, i) => {
   const { head, tail } = splitTitle(paper.title);
   const isSsrn = paper.venue === "SSRN";
+  const venue = paper.venue ?? paper.statusNote ?? "";
   return {
     id: `r${i + 1}`,
     group: "research",
     code: `R.${pad(i + 1)}`,
-    kind: `${paper.publicationType.split("/")[0].trim()} · ${paper.venue}`,
+    kind: `${paper.status} · ${venue}`,
     caption: head,
     title: head,
-    sub: tail || paper.venue,
+    sub: tail || venue,
     meta: `${paper.status} · ${paper.year}`,
-    mark: paper.mark,
+    mark: isSsrn ? "SSRN" : venue.split(" ")[0],
     markColor: "#141414",
     status: paper.status,
-    body: paper.description,
-    points: paper.researchAreas,
-    href: isPublic(paper.href) ? paper.href : undefined,
-    linkLabel: isPublic(paper.href) ? `Read on ${paper.venue}` : undefined,
+    body: paper.summary,
+    points: [...paper.applications, ...paper.domains, ...paper.methods],
+    href: paperPath(paper.slug),
+    linkLabel: "View paper",
     stampable: isSsrn,
   };
 });

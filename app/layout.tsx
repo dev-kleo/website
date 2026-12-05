@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./redesign.css";
-import { profile } from "./site-config";
+import { homeTitle, labDescription, researcher } from "./researcher";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.siteUrl),
-  title: { default: "Dey Intelligence — Abhishek Dey, AI Engineer", template: "%s" },
-  description: profile.description,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: profile.brand, title: "Dey Intelligence — Abhishek Dey, AI Engineer", description: profile.description, images: [{ url: "/og-v2.png", width: 1731, height: 909, alt: "Dey Intelligence — Abhishek Dey, AI Engineer & Product Builder" }] },
-  twitter: { card: "summary_large_image", title: "Dey Intelligence — Abhishek Dey, AI Engineer", description: profile.description, images: ["/og-v2.png"] },
+  metadataBase: new URL(researcher.domain),
+  title: { default: homeTitle, template: "%s" },
+  description: labDescription,
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

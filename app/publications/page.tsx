@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
+import { paperSchema, schemaContext, serializeJsonLd } from "../academic-seo";
 import { publications } from "../publications-data";
 import { profile } from "../site-config";
 import { PublicationsBrowser } from "./PublicationsBrowser";
@@ -20,16 +21,8 @@ export const metadata: Metadata = {
 };
 
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": publications.map((p) => ({
-    "@type": "ScholarlyArticle",
-    headline: p.title,
-    datePublished: String(p.year),
-    author: p.authors.map((name) => ({ "@type": "Person", name })),
-    ...(p.venue ? { isPartOf: { "@type": "Periodical", name: p.venue } } : {}),
-    keywords: [...p.applications, ...p.domains, ...p.methods].join(", "),
-    ...(p.links?.paper ?? p.venueUrl ? { url: p.links?.paper ?? p.venueUrl } : {}),
-  })),
+  "@context": schemaContext,
+  "@graph": publications.map(paperSchema),
 };
 
 export default function PublicationsPage() {
@@ -37,7 +30,7 @@ export default function PublicationsPage() {
   return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="publications" />
     <main className="page-content" id="main-content">
       <div className="pub">
-        {publications.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }} />}
+        {publications.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />}
         <header className="pub-hero"><h1>Publications</h1><p>Economics, international business, and AI and data science.</p></header>
         <PublicationsBrowser />
       </div>

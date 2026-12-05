@@ -1,10 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../academic-seo";
 import { ProjectCard } from "../ProjectCard";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { projects } from "../projects-data";
 
-export const metadata: Metadata = { title: "Work — Dey Intelligence", description: "Focused products by Dey Intelligence: Chrome extensions such as Ozon Price Tracker and OpenHighlights, and the Android game Flappy Bird.", alternates: { canonical: "/projects" }, openGraph: { url: "/projects" } };
+export const metadata = pageMetadata(
+  "/projects",
+  "Work — Dey Intelligence",
+  "Focused products by Dey Intelligence: Chrome extensions such as Ozon Price Tracker and OpenHighlights, and the Android game Flappy Bird.",
+);
 
 export default function ProjectsPage() {
   return <div className="site-shell projects-page"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="work" />

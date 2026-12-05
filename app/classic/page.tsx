@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { pageMetadata } from "../academic-seo";
 import { HeroKicker } from "../HeroKicker";
 import { HeroTitle } from "../HeroTitle";
 import { HomeShowcase } from "../HomeShowcase";
@@ -10,12 +10,11 @@ import { projectCards, researchCards } from "../home-cards";
 import { currentlyReading } from "../reading-data";
 import { experience, profile } from "../site-config";
 
-export const metadata: Metadata = {
-  title: "Dey Intelligence — Abhishek Dey, AI Engineer",
-  description: profile.description,
-  alternates: { canonical: "/classic" },
-  openGraph: { url: "/classic" },
-};
+export const metadata = pageMetadata(
+  "/classic",
+  "Dey Intelligence — Abhishek Dey, AI Engineer",
+  profile.description,
+);
 
 export default function Home() {
   return <div className="site-shell home"><a className="skip-link" href="#main-content">Skip to content</a>

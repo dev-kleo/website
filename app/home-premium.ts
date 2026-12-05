@@ -5,12 +5,13 @@
 import { projects } from "./projects-data";
 import { currentlyReading } from "./reading-data";
 import { experience, navigationItems, profile } from "./site-config";
-import { academicPapers, blogPosts } from "./writing-data";
+import { blogPosts } from "./writing-data";
+import { identitySchema, serializeJsonLd } from "./academic-seo";
+import { paperPath, publications, researchPath } from "./publications-data";
+import { homeTitle, labDescription, researcher, researcherPath } from "./researcher";
 
 const esc = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-
-const isPublic = (href: string) => /^https?:\/\//.test(href);
 
 const month = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
@@ -151,13 +152,8 @@ html{scroll-behavior:auto}
 }
 `;
 
-const paperRows = academicPapers
-  .map((paper) => {
-    const inner = `<div><div class="t">${esc(paper.title)}</div><div class="s">${esc(paper.publicationType)} &middot; ${esc(paper.venue)}</div></div><div class="r mono">${esc(paper.status)} &middot; ${esc(paper.year)}</div>`;
-    return isPublic(paper.href)
-      ? `<a class="row" href="${esc(paper.href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-      : `<div class="row">${inner}</div>`;
-  })
+const paperRows = publications
+  .map((paper) => `<a class="row" href="${esc(paperPath(paper.slug))}"><div><div class="t">${esc(paper.title)}</div><div class="s">${esc(paper.venue ?? paper.statusNote ?? "")}</div></div><div class="r mono">${esc(paper.status)} &middot; ${paper.year}</div></a>`)
   .join("\n");
 
 const projectCards = projects
@@ -215,13 +211,17 @@ export const homeHtml = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dey Intelligence — Abhishek Dey, AI Engineer</title>
-<meta name="description" content="${esc(profile.description)}">
+<title>${esc(homeTitle)}</title>
+<meta name="description" content="${esc(labDescription)}">
 <meta name="theme-color" content="#FAF9F5">
-<link rel="canonical" href="${esc(profile.siteUrl)}/">
+<link rel="canonical" href="${esc(researcher.domain)}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(profile.brand)}"><meta property="og:title" content="Dey Intelligence — Abhishek Dey, AI Engineer"><meta property="og:description" content="${esc(profile.description)}"><meta property="og:url" content="${esc(profile.siteUrl)}/"><meta property="og:image" content="${esc(profile.siteUrl)}/og-v2.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(researcher.organization)}"><meta property="og:title" content="${esc(homeTitle)}"><meta property="og:description" content="${esc(labDescription)}"><meta property="og:url" content="${esc(researcher.domain)}/"><meta property="og:image" content="${esc(researcher.domain)}/og-v2.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(homeTitle)}">
+<meta name="twitter:description" content="${esc(labDescription)}">
+<meta name="twitter:image" content="${esc(researcher.domain)}/og-v2.png">
+<script type="application/ld+json">${serializeJsonLd(identitySchema())}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>${css}</style>
@@ -236,10 +236,10 @@ ${menuHtml}
 <div class="grid-bg" aria-hidden="true"></div>
 <div class="wrap">
 <p class="hero-in mono eyebrow-line" style="margin:0 0 28px;font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:500"><span class="dot" aria-hidden="true"></span><span class="type">seeking phd positions &middot; 2027</span><span class="caret" aria-hidden="true"></span></p>
-<h1 class="hero-in d1">Research at the intersection of economics and AI.</h1>
-<p class="lede hero-in d2"><b>${esc(profile.name)}.</b> MSc candidate in Economics (International Business) at South Ural State University. Alongside my studies, I build and ship AI-assisted software.</p>
-<div class="cta hero-in d3"><a class="btn-dark" href="#research">Read my research</a><a class="btn-line" href="/projects">Explore projects</a></div>
-<div class="links mono hero-in d4"><a class="link-arrow" href="${esc(profile.links.orcid)}">ORCID 0009-0007-4913-7090 &#8599;</a><a class="link-arrow" href="${esc(profile.links.github)}">GitHub &#8599;</a><a class="link-arrow" href="${esc(profile.links.linkedin)}">LinkedIn &#8599;</a><a class="link-arrow" href="mailto:${esc(profile.links.email)}">Email &#8599;</a></div>
+<h1 class="hero-in d1">Independent AI &amp; computational economics research.</h1>
+<p class="lede hero-in d2"><b><a href="${researcherPath}">${esc(researcher.name)}</a></b> is the founder and lead researcher at ${esc(researcher.organization)}, an independent research studio.</p>
+<div class="cta hero-in d3"><a class="btn-dark" href="${researchPath}">Explore research</a><a class="btn-line" href="${researcherPath}">Researcher profile</a></div>
+<div class="links mono hero-in d4"><a class="link-arrow" href="${esc(profile.links.orcid)}">ORCID ${esc(researcher.profiles.orcid.split("/").pop() ?? "")} &#8599;</a><a class="link-arrow" href="${esc(profile.links.github)}">GitHub &#8599;</a><a class="link-arrow" href="${esc(profile.links.linkedin)}">LinkedIn &#8599;</a><a class="link-arrow" href="mailto:${esc(profile.links.email)}">Email &#8599;</a></div>
 <div class="strip hero-in d4">
 <div><div class="k mono">Degree</div><div class="v">MSc Economics (International Business)<br><span>South Ural State University, 2025&ndash;2027</span></div></div>
 <div><div class="k mono">Funding</div><div class="v">Fully funded scholarship<br><span>Awarded for the second year</span></div></div>

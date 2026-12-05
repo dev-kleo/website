@@ -1,4 +1,6 @@
 /* eslint-disable react/no-unescaped-entities -- Preserve the published article's typography and text. */
+import { organization, person } from "../academic-seo";
+import { researcher, researcherPath } from "../researcher";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -135,8 +137,8 @@ export default function SouthUralExperiencePage() {
         datePublished: "2026-09-04",
         mainEntityOfPage: url,
         image: `${profile.siteUrl}/images/susu-experience/susu-campus-day.jpeg`,
-        author: { "@type": "Person", "@id": `${profile.siteUrl}/about#person`, name: profile.name, url: `${profile.siteUrl}/about` },
-        publisher: { "@type": "Organization", name: profile.brand, url: profile.siteUrl },
+        author: { "@type": "Person", ...person, name: profile.name, url: researcher.canonicalProfileUrl },
+        publisher: { ...organization, "@type": "ResearchOrganization", name: researcher.organization, url: researcher.domain },
       },
       {
         "@type": "FAQPage",
@@ -154,7 +156,7 @@ export default function SouthUralExperiencePage() {
           <p className="eyebrow">Personal field note · South Ural State University experience</p>
           <h1>South Ural State University Experience: My Honest Review</h1>
           <p className="article-summary">My experience as an international master's student studying Economics and International Business in Chelyabinsk, Russia.</p>
-          <p className="article-byline">By <Link href="/about">Abhishek Dey</Link> · <time dateTime="2026-09-04">4 September 2026</time> · 15 min read</p>
+          <p className="article-byline">By <Link href={researcherPath}>Abhishek Dey</Link> · <time dateTime="2026-09-04">4 September 2026</time> · 15 min read</p>
         </header>
 
         <Photo src="/images/susu-experience/susu-campus-day.jpeg" width={1536} height={1152} alt="Daytime exterior of the main South Ural State University building under a blue sky in Chelyabinsk" caption="South Ural State University, Chelyabinsk — the setting of my master's journey." />

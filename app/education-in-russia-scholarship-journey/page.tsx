@@ -1,4 +1,6 @@
 /* eslint-disable react/no-unescaped-entities -- Preserve the published article's typography and text. */
+import { organization, person } from "../academic-seo";
+import { researcher, researcherPath } from "../researcher";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -166,8 +168,8 @@ export default function EducationInRussiaScholarshipPage() {
         dateModified: publishedAt,
         mainEntityOfPage: url,
         image: `${profile.siteUrl}/images/education-in-russia/scholarship-application.jpg`,
-        author: { "@type": "Person", "@id": `${profile.siteUrl}/about#person`, name: profile.name, url: `${profile.siteUrl}/about` },
-        publisher: { "@type": "Organization", name: profile.brand, url: profile.siteUrl },
+        author: { "@type": "Person", ...person, name: profile.name, url: researcher.canonicalProfileUrl },
+        publisher: { ...organization, "@type": "ResearchOrganization", name: researcher.organization, url: researcher.domain },
       },
       {
         "@type": "FAQPage",
@@ -185,7 +187,7 @@ export default function EducationInRussiaScholarshipPage() {
           <p className="eyebrow">Education in Russia · Scholarship journey</p>
           <h1>My Education in Russia Scholarship Journey</h1>
           <p className="article-summary">How I received a Russian Government Scholarship, began my master's degree in Chelyabinsk, and learned what funded study in Russia actually covers.</p>
-          <p className="article-byline">By <Link href="/about">Abhishek Dey</Link> · Updated September 2026 · 16 min read</p>
+          <p className="article-byline">By <Link href={researcherPath}>Abhishek Dey</Link> · Updated September 2026 · 16 min read</p>
         </header>
 
         <Photo src="/images/education-in-russia/scholarship-application.jpg" width={1536} height={1024} alt="An organized international university scholarship application workspace" caption="Editorial illustration of the documents and planning involved in an international scholarship application." />

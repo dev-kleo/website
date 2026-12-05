@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description: "A local-first Chrome extension for highlights, notes, offline reading, PDFs, and a library you own.",
   alternates: { canonical: "/openhighlights" },
   openGraph: {
+    type: "website",
     title: "OpenHighlights — Keep what matters",
     description: "A local-first Chrome extension for highlights, notes, offline reading, PDFs, and a library you own.",
     url: "/openhighlights",

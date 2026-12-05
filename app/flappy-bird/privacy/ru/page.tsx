@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../../../academic-seo";
 import Link from "next/link";
 import { SiteFooter } from "../../../SiteFooter";
 import { SiteHeader } from "../../../SiteHeader";
 import { profile } from "../../../site-config";
 import "../../flappy-bird.css";
 
-export const metadata: Metadata = {
-  title: "Политика конфиденциальности – Flappy Bird | Dey Intelligence",
-  description: "Flappy Bird работает без интернета, не запрашивает разрешений и не собирает персональные данные.",
+const socialMetadata = pageMetadata("/flappy-bird/privacy/ru", "Политика конфиденциальности – Flappy Bird | Dey Intelligence", "Flappy Bird работает без интернета, не запрашивает разрешений и не собирает персональные данные.");
+
+export const metadata = {
+  ...socialMetadata,
   alternates: { canonical: "/flappy-bird/privacy/ru", languages: { en: "/flappy-bird/privacy", ru: "/flappy-bird/privacy/ru" } },
-  openGraph: { url: "/flappy-bird/privacy/ru", locale: "ru_RU" },
+  openGraph: { ...socialMetadata.openGraph, locale: "ru_RU" },
 };
 
 export default function FlappyBirdPrivacyRuPage() {

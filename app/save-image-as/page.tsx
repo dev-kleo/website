@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   title: `${title} | Dey Intelligence`,
   description,
   alternates: { canonical: "/save-image-as" },
-  openGraph: { title, description, url: "/save-image-as", images: [{ url: "/images/save-image-as/popup-light.png", alt: "Save Image As: Grab all images panel" }] },
+  openGraph: { type: "website", title, description, url: "/save-image-as", images: [{ url: "/images/save-image-as/popup-light.png", alt: "Save Image As: Grab all images panel" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/save-image-as/popup-light.png"] },
 };
 
 const features = [

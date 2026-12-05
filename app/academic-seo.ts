@@ -21,6 +21,7 @@ export function identitySchema(isProfile = false) {
         alternateName: researcher.alternateNames,
         url: researcher.canonicalProfileUrl,
         jobTitle: researcher.role,
+        disambiguatingDescription: "Independent AI and Computational Economics researcher; founder of DeyIntelligence",
         knowsAbout: researcher.topics,
         affiliation: organization,
         sameAs: Object.values(researcher.profiles),

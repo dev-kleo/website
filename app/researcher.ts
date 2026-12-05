@@ -24,6 +24,7 @@ export const researcher = {
 } as const;
 
 export const researcherSubtitle = "Independent Researcher in AI Architectures, RAG Evaluation & Computational Economics";
-export const researcherBio = "Abhishek Dey is the founder and lead researcher at DeyIntelligence, an independent research studio for artificial intelligence and computational economics. He studies how to evaluate retrieval-augmented and agentic AI in higher education, and researches exchange rates and food inflation. He is an MSc candidate in Economics (International Business) at South Ural State University and holds a BSc in Computer Science from Kalinga University.";
+export const researcherBio = "Abhishek Dey (Дей Абхишек) is an independent AI and computational economics researcher and the founder of DeyIntelligence, focusing on Retrieval-Augmented Generation (RAG) evaluation, agentic AI architectures, and educational technology.";
+export const researcherBackground = "He also researches exchange rates and food inflation. He is an MSc candidate in Economics (International Business) at South Ural State University and holds a BSc in Computer Science from Kalinga University.";
 export const homeTitle = "DeyIntelligence — Independent AI & Computational Economics Research";
 export const labDescription = "DeyIntelligence is an independent AI and computational economics research studio founded and led by Abhishek Dey.";

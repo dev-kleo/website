@@ -3,12 +3,12 @@ import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { identitySchema, pageMetadata, serializeJsonLd } from "../academic-seo";
 import { researchPath } from "../publications-data";
-import { researcher, researcherBio, researcherSubtitle } from "../researcher";
+import { researcher, researcherBackground, researcherBio, researcherSubtitle } from "../researcher";
 
 export const metadata = pageMetadata(
   researcher.canonicalProfileUrl,
   "Abhishek Dey — AI & Computational Economics Researcher | DeyIntelligence",
-  "Academic profile of Abhishek Dey, founder and lead researcher at DeyIntelligence, working on RAG evaluation, agentic AI, and computational economics.",
+  researcherBio,
   "profile",
 );
 
@@ -30,6 +30,7 @@ export default function ResearcherPage() {
         <section className="about-section">
           <h2>Academic biography</h2>
           <p>{researcherBio}</p>
+          <p>{researcherBackground}</p>
         </section>
         <section className="about-section">
           <h2>Research areas</h2>

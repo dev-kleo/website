@@ -40,7 +40,7 @@ test("homepage and researcher profile share the canonical academic identity", as
     assert.equal(byId[organization].founder["@id"], person);
     assert.equal(byId[person].sameAs.length, 4);
     if (file === "index.html") {
-      for (const path of ["/abhishek-dey", "/research", "/projects"]) {
+      for (const path of ["/abhishek-dey", "/publications", "/projects"]) {
         assert.ok(html.includes(`href="${path}"`));
       }
     }
@@ -48,17 +48,17 @@ test("homepage and researcher profile share the canonical academic identity", as
 });
 
 test("exported paper pages have canonical metadata, bylines, and crawlable citations", async () => {
-  const index = await read("research.html");
+  const index = await read("publications.html");
   metadata(index);
-  const slugs = [...new Set(Array.from(index.matchAll(/href="\/research\/([^"/]+)"/g), ([, slug]) => slug))];
+  const slugs = [...new Set(Array.from(index.matchAll(/href="\/publications\/([a-z0-9-]+)"/g), ([, slug]) => slug))];
   assert.ok(slugs.length > 0);
   const sitemap = await read("sitemap.xml");
-  for (const path of ["/", "/abhishek-dey", "/research", ...slugs.map((slug) => `/research/${slug}`)]) {
+  for (const path of ["/", "/abhishek-dey", "/publications", ...slugs.map((slug) => `/publications/${slug}`)]) {
     assert.ok(sitemap.includes(`<loc>${domain}${path}</loc>`));
   }
 
   for (const slug of slugs) {
-    const html = await read(`research/${slug}.html`);
+    const html = await read(`publications/${slug}.html`);
     const meta = metadata(html);
     assert.ok(meta.get("citation_title"));
     assert.equal(meta.get("citation_author"), "Abhishek Dey");
@@ -89,7 +89,7 @@ test("exported paper pages have canonical metadata, bylines, and crawlable citat
     }
     const pdf = meta.get("citation_pdf_url");
     if (pdf) {
-      assert.equal(new URL(".", pdf).href, `${domain}/research/`);
+      assert.equal(new URL(".", pdf).href, `${domain}/publications/`);
       const bytes = await readFile(new URL(new URL(pdf).pathname.slice(1), output));
       assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
     }
@@ -99,9 +99,9 @@ test("exported paper pages have canonical metadata, bylines, and crawlable citat
   assert.ok(robots.includes(`Sitemap: ${domain}/sitemap.xml`));
 });
 
-test("legacy publications view links to the paper pages and real external sources", async () => {
+test("publications view links to the paper pages and real external sources", async () => {
   const html = await read("publications.html");
   metadata(html);
-  assert.ok(html.includes('href="/research/rag-assistants-higher-education"'));
+  assert.ok(html.includes('href="/publications/rag-assistants-higher-education"'));
   assert.doesNotMatch(html, /href="(?:|https:\/\/example\.(?:com|org|net)[^"]*)"/);
 });

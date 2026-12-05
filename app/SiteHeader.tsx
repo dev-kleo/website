@@ -10,7 +10,6 @@ import { WebsiteTranslator } from "./WebsiteTranslator";
 const GREETINGS = ["Dey Intelligence", "Hello", "नमस्ते", "নমস্কার", "Привет"];
 
 const MENU = [
-  { href: "/research", label: "Research", key: "research" },
   { href: "/#projects", label: "Projects", key: "projects" },
   { href: "https://play.deyintelligence.com/", label: "Play", key: "play" },
   { href: "/#experience", label: "Experience", key: "experience" },
@@ -136,7 +135,7 @@ export function SiteHeader({ active }: { active: string }) {
           <div className="egg-body">
             <h2>You found it.</h2>
             <p>Four hellos, two disciplines, one studio. Most people never click the logo, so thank you for looking closely. That is most of research.</p>
-            <Link href="/#research" onClick={closeEgg} className="mono egg-link">Read the paper →</Link>
+            <Link href="/publications" onClick={closeEgg} className="mono egg-link">Read the paper →</Link>
           </div>
           <div className="egg-marquee" aria-hidden="true"><div>{Array.from({ length: 4 }, () => "Hello — नमस्ते — নমস্কার — Привет — ").join("")}{Array.from({ length: 4 }, () => "Hello — नमस्ते — নমস্কার — Привет — ").join("")}</div></div>
         </div>

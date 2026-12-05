@@ -6,7 +6,7 @@ import { HomeShowcase } from "../HomeShowcase";
 import { LoadingIntro } from "../LoadingIntro";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { projectCards, researchCards } from "../home-cards";
+import { projectCards } from "../home-cards";
 import { currentlyReading } from "../reading-data";
 import { experience, profile } from "../site-config";
 
@@ -32,7 +32,7 @@ export default function Home() {
         </div>
       </section>
 
-      <HomeShowcase research={researchCards} projects={projectCards} />
+      <HomeShowcase projects={projectCards} />
 
       <section id="experience" className="band" aria-labelledby="experience-h">
         <div className="mono section-bar"><span>S.03</span><span>Background</span></div>

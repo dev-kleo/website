@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { identitySchema, pageMetadata, serializeJsonLd } from "../academic-seo";
-import { researchPath } from "../publications-data";
+import { publicationsPath } from "../publications-data";
 import { researcher, researcherBackground, researcherBio, researcherSubtitle } from "../researcher";
 
 export const metadata = pageMetadata(
@@ -35,7 +35,7 @@ export default function ResearcherPage() {
         <section className="about-section">
           <h2>Research areas</h2>
           <ul>{topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
-          <Link className="back-link" href={researchPath}>Explore papers and preprints →</Link>
+          <Link className="back-link" href={publicationsPath}>Explore papers and preprints →</Link>
         </section>
         <section className="about-section">
           <h2>Researcher profiles</h2>

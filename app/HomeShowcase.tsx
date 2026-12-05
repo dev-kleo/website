@@ -16,34 +16,29 @@ function Card({ item, onOpen }: { item: CardItem; onOpen: (item: CardItem, trigg
       window.requestAnimationFrame(() => window.requestAnimationFrame(() => { delete el.dataset.snap; }));
     }
   }, []);
-  const flip = item.group === "projects";
   return (
     <button
       type="button"
-      className={`card ${flip ? "card-flip" : "card-tile"}`}
+      className="card card-flip"
       aria-haspopup="dialog"
       onPointerEnter={(e) => place(e, true)}
       onPointerMove={(e) => place(e, false)}
       onClick={(e) => onOpen(item, e.currentTarget)}
     >
-      {flip ? (
-        <span className="flip-scene">
-          <span className="flip-inner">
-            <span className="tile flip-face">
-              <TileFace item={item} />
-            </span>
-            <span className="flip-face flip-back">
-              {item.logo
-                ? <Image className="flip-logo-img" src={item.logo} alt="" width={128} height={128} />
-                : <span className="flip-logo" style={{ background: item.markColor }}>{item.mark}</span>}
-              <span className="flip-name">{item.title}</span>
-              {!item.logo && <span className="mono muted">Logo placeholder</span>}
-            </span>
+      <span className="flip-scene">
+        <span className="flip-inner">
+          <span className="tile flip-face">
+            <TileFace item={item} />
+          </span>
+          <span className="flip-face flip-back">
+            {item.logo
+              ? <Image className="flip-logo-img" src={item.logo} alt="" width={128} height={128} />
+              : <span className="flip-logo" style={{ background: item.markColor }}>{item.mark}</span>}
+            <span className="flip-name">{item.title}</span>
+            {!item.logo && <span className="mono muted">Logo placeholder</span>}
           </span>
         </span>
-      ) : (
-        <span className="tile tile-research"><TileFace item={item} /></span>
-      )}
+      </span>
       <span className="pill mono" aria-hidden="true"><span>Open</span><svg width="5" height="7" viewBox="0 0 5 7" fill="currentColor"><path d="M0 0l5 3.5L0 7z" /></svg></span>
       <span className="cap">{item.caption}</span>
       <span className="mono muted card-meta">{item.meta}</span>
@@ -63,7 +58,6 @@ function TileFace({ item }: { item: CardItem }) {
 
 function Detail({ item, onClose, returnTo }: { item: CardItem; onClose: () => void; returnTo: HTMLElement | null }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [stamp, setStamp] = useState(false);
   useEffect(() => {
     const root = ref.current;
     const prevOverflow = document.body.style.overflow;
@@ -107,13 +101,7 @@ function Detail({ item, onClose, returnTo }: { item: CardItem; onClose: () => vo
             : <Link className="detail-link mono" href={item.href}>{item.linkLabel} →</Link>)}
         </div>
         <div className="detail-art">
-          <button type="button" tabIndex={-1} aria-hidden="true" className="detail-glyph" onClick={() => item.stampable && setStamp((s) => !s)}>{item.mark}</button>
-          {stamp && item.stampable && (
-            <span className="stamp" aria-hidden="true">
-              <span className="stamp-big">Closed as duplicate</span>
-              <span className="mono">Duplicate of: just ask the chatbot</span>
-            </span>
-          )}
+          <span className="detail-glyph">{item.mark}</span>
         </div>
       </div>
     </div>
@@ -135,13 +123,12 @@ function Section({ id, code, count, kicker, title, items, minCol, onOpen }: { id
   );
 }
 
-export function HomeShowcase({ research, projects }: { research: CardItem[]; projects: CardItem[] }) {
+export function HomeShowcase({ projects }: { projects: CardItem[] }) {
   const [open, setOpen] = useState<{ item: CardItem; el: HTMLElement } | null>(null);
   const onOpen = useCallback((item: CardItem, el: HTMLElement) => setOpen({ item, el }), []);
   const onClose = useCallback(() => setOpen(null), []);
   return (
     <>
-      <Section id="research" code="S.01" count={`${research.length} papers`} kicker="Preprints and submissions" title="Research" items={research} minCol={340} onOpen={onOpen} />
       <Section id="projects" code="S.02" count={`${projects.length} products`} kicker="Tools I build and ship" title="Projects" items={projects} minCol={260} onOpen={onOpen} />
       {open && <Detail item={open.item} onClose={onClose} returnTo={open.el} />}
     </>

@@ -6,3 +6,7 @@
 
 # Consolidate the former About page into the canonical researcher profile.
 /about /abhishek-dey 301
+
+# Preserve links to the former research index, paper pages, and PDFs.
+/research /publications 301
+/research/* /publications/:splat 301

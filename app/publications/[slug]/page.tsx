@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { citationMetadata, pageMetadata, paperSchema, schemaContext, serializeJsonLd } from "../../academic-seo";
-import { paperPath, publications, researchPath } from "../../publications-data";
+import { paperPath, publications, publicationsPath } from "../../publications-data";
 import { researcher, researcherPath } from "../../researcher";
 import { CopyBibtex } from "./CopyBibtex";
 
@@ -37,7 +37,7 @@ export default async function PaperPage({ params }: Props) {
   return (
     <article className="research">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": schemaContext, ...paperSchema(paper) }) }} />
-      <Link className="back-link" href={researchPath}>← All research</Link>
+      <Link className="back-link" href={publicationsPath}>← All publications</Link>
       <header className="research-heading">
         <h1>{paper.title}</h1>
         <p className="research-authors">

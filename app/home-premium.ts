@@ -7,7 +7,7 @@ import { currentlyReading } from "./reading-data";
 import { experience, navigationItems, profile } from "./site-config";
 import { blogPosts } from "./writing-data";
 import { identitySchema, serializeJsonLd } from "./academic-seo";
-import { paperPath, publications, researchPath } from "./publications-data";
+import { publicationsPath } from "./publications-data";
 import { homeTitle, labDescription, researcher, researcherPath } from "./researcher";
 
 const esc = (value: string) =>
@@ -152,10 +152,6 @@ html{scroll-behavior:auto}
 }
 `;
 
-const paperRows = publications
-  .map((paper) => `<a class="row" href="${esc(paperPath(paper.slug))}"><div><div class="t">${esc(paper.title)}</div><div class="s">${esc(paper.venue ?? paper.statusNote ?? "")}</div></div><div class="r mono">${esc(paper.status)} &middot; ${paper.year}</div></a>`)
-  .join("\n");
-
 const projectCards = projects
   .map((project) => {
     const tags = [project.technologies[0], project.status].filter(Boolean).join(" · ");
@@ -238,7 +234,7 @@ ${menuHtml}
 <p class="hero-in mono eyebrow-line" style="margin:0 0 28px;font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:500"><span class="dot" aria-hidden="true"></span><span class="type">seeking phd positions &middot; 2027</span><span class="caret" aria-hidden="true"></span></p>
 <h1 class="hero-in d1">Independent AI &amp; computational economics research.</h1>
 <p class="lede hero-in d2"><b><a href="${researcherPath}">${esc(researcher.name)}</a></b> is the founder and lead researcher at ${esc(researcher.organization)}, an independent research studio.</p>
-<div class="cta hero-in d3"><a class="btn-dark" href="${researchPath}">Explore research</a><a class="btn-line" href="${researcherPath}">Researcher profile</a></div>
+<div class="cta hero-in d3"><a class="btn-dark" href="${publicationsPath}">Browse publications</a><a class="btn-line" href="${researcherPath}">Researcher profile</a></div>
 <div class="links mono hero-in d4"><a class="link-arrow" href="${esc(profile.links.orcid)}">ORCID ${esc(researcher.profiles.orcid.split("/").pop() ?? "")} &#8599;</a><a class="link-arrow" href="${esc(profile.links.github)}">GitHub &#8599;</a><a class="link-arrow" href="${esc(profile.links.linkedin)}">LinkedIn &#8599;</a><a class="link-arrow" href="mailto:${esc(profile.links.email)}">Email &#8599;</a></div>
 <div class="strip hero-in d4">
 <div><div class="k mono">Degree</div><div class="v">MSc Economics (International Business)<br><span>South Ural State University, 2025&ndash;2027</span></div></div>
@@ -252,13 +248,6 @@ ${menuHtml}
 <section class="block" id="film"><div class="wrap"><div class="ad reveal">
 <video aria-label="Dey Intelligence ad, 15 seconds" poster="/media/poster.jpg" playsinline preload="metadata"><source src="/media/dey-ad-1080p.webm" type="video/webm"><source src="/media/dey-ad.mp4" type="video/mp4"></video>
 <button type="button" class="ad-play" aria-label="Play Dey Intelligence ad, 15 seconds"><span><svg width="26" height="30" viewBox="0 0 26 30" fill="currentColor" aria-hidden="true"><path d="M0 0l26 15L0 30z"/></svg></span></button>
-</div></div></section>
-
-<section class="block" id="research"><div class="wrap"><div class="split reveal">
-<div><p class="eyebrow" style="margin-bottom:16px">Research</p><h2 class="h">Trade, markets, and the machines that read them.</h2></div>
-<div class="span2"><p class="intro">Working papers, preprints and articles on generative AI, AI governance and macroeconomics.</p><div class="list">
-${paperRows}
-</div></div>
 </div></div></section>
 
 <section class="projects" id="projects"><div class="wrap">

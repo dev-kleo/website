@@ -49,7 +49,6 @@ export const experience = [
 ] as const;
 
 export const navigationItems = [
-  { href: "/research", label: "Research" },
   { href: "/projects", label: "Projects" },
   ...(hasWriting ? [{ href: "/publications", label: "Publications" }] : []),
   ...(hasReading ? [{ href: "/reading", label: "Reading" }] : []),

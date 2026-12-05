@@ -91,11 +91,11 @@ Add a record to `app/publications-data.ts` with a stable slug, title, authors,
 summary, and research categories. Once a version is public, add its full
 abstract, publication date, venue, DOI, and verified preprint, PDF and code
 links as available. BibTeX is generated from the record unless you provide an
-override. Both publication indexes, the paper pages, and the sitemap use this
+override. The publications index, paper pages, and sitemap use this
 list.
 
-For Google Scholar, put an authorized PDF in `public/research/` and set
-`pdfUrl` to `/research/<filename>.pdf`. The paper page includes
+For Google Scholar, put an authorized PDF in `public/publications/` and set
+`pdfUrl` to `/publications/<filename>.pdf`. The paper page includes
 `citation_pdf_url` when the PDF is in the same URL directory. Add the source
 and license information when republishing a PDF.
 

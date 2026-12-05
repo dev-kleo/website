@@ -1,4 +1,4 @@
-import { researcher, researcherPath } from "./researcher";
+import { researcher } from "./researcher";
 
 export const profile = {
   name: researcher.name,
@@ -50,7 +50,6 @@ export const experience = [
 
 export const navigationItems = [
   { href: "/research", label: "Research" },
-  { href: researcherPath, label: "Abhishek Dey" },
   { href: "/projects", label: "Projects" },
   ...(hasWriting ? [{ href: "/publications", label: "Publications" }] : []),
   ...(hasReading ? [{ href: "/reading", label: "Reading" }] : []),

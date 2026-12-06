@@ -7,7 +7,7 @@
 - [Research](https://deyintelligence.com/research): Read about RAG evaluation, oversight of agentic AI in higher education, and computational economics.
 - [Publications](https://deyintelligence.com/publications): Find papers, preprints, abstracts, citations, and public PDFs where available.
 - [Projects](https://deyintelligence.com/projects): Explore local-first Chrome extensions and the UniAssist Telegram research prototype.
-- [About](https://deyintelligence.com/about): Opens the canonical researcher profile, which covers Abhishek Dey’s biography and academic background.
+- [About](https://deyintelligence.com/abhishek-dey): Opens the canonical researcher profile, which covers Abhishek Dey’s biography and academic background.
 - [Contact](https://deyintelligence.com/#contact): Find the contact details for research and collaboration inquiries.
 
 ## Profiles and contact
@@ -21,5 +21,3 @@
 - [OpenHighlights on the Chrome Web Store](https://chromewebstore.google.com/detail/lblgdcjmhddgpphgbpihphfnnmagnmhk): Local-first reading and annotation library.
 - [Ozon Price Tracker on the Chrome Web Store](https://chromewebstore.google.com/detail/ozon-price-tracker/dodppojnnlcmbjeenenmpalmiikkmfkh): Local price history and target alerts.
 - [Save Image As PNG on the Chrome Web Store](https://chromewebstore.google.com/detail/ghmmpjlfacblejdpglabgonjpkplogkh): On-device image conversion.
-
-<!-- TODO: Add a shared Chrome Web Store publisher profile and a SocArXiv profile if available. -->

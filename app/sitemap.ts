@@ -6,8 +6,40 @@ import { blogPosts } from "./writing-data";
 
 export const dynamic = "force-static";
 
+// Update these dates when the corresponding page content or metadata changes.
+const datedRoutes = [
+  ["/", "2026-12-06"],
+  ["/research", "2026-12-06"],
+  [researcherPath, "2026-12-06"],
+  ["/projects", "2026-12-06"],
+  ["/openhighlights", "2026-12-06"],
+  ["/ozon-price-tracker", "2026-12-06"],
+  ["/ru/ozon-price-tracker", "2026-12-06"],
+  ["/uniassist", "2026-12-06"],
+  ["/save-image-as", "2026-12-06"],
+  ["/flappy-bird", "2026-12-06"],
+] as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["/", "/research", researcherPath, publicationsPath, ...publications.map(({ slug }) => paperPath(slug)), "/projects", "/reading", "/openhighlights", "/ozon-price-tracker", "/ru/ozon-price-tracker", "/uniassist", "/save-image-as", "/save-image-as/privacy", "/flappy-bird", "/flappy-bird/privacy", "/flappy-bird/privacy/ru", ...projects.filter((project) => !project.href).map((project) => `/projects/${project.slug}`)];
-  const articles = blogPosts.map((post) => ({ url: `${researcher.domain}${post.href ?? `/writing/${post.slug}`}`, lastModified: new Date(post.updatedAt ?? post.publishedAt) }));
-  return [...staticRoutes.map((route) => ({ url: `${researcher.domain}${route}` })), ...articles];
+  const undatedRoutes = [
+    publicationsPath,
+    "/reading",
+    ...projects.filter((project) => !project.href).map((project) => `/projects/${project.slug}`),
+  ];
+  const papers = publications.map(({ slug, datePublished, dateOnline }) => ({
+    url: `${researcher.domain}${paperPath(slug)}`,
+    // This unpublished listing's summary was updated in commit c8f3bdd.
+    lastModified: datePublished ?? (slug === "exchange-rate-pass-through-russia" ? "2026-12-06" : dateOnline),
+  }));
+  const articles = blogPosts.map((post) => ({
+    url: `${researcher.domain}${post.href ?? `/writing/${post.slug}`}`,
+    lastModified: new Date(post.updatedAt ?? post.publishedAt),
+  }));
+
+  return [
+    ...datedRoutes.map(([path, lastModified]) => ({ url: `${researcher.domain}${path}`, lastModified })),
+    ...undatedRoutes.map((path) => ({ url: `${researcher.domain}${path}` })),
+    ...papers,
+    ...articles,
+  ];
 }

@@ -68,6 +68,9 @@ test("exported paper pages have canonical metadata, bylines, and crawlable citat
     assert.equal(schema.publisher["@id"], organization);
     assert.ok(html.includes("Copy BibTeX"));
     const citationDate = meta.get("citation_publication_date") ?? meta.get("citation_online_date") ?? "";
+    const lastModified = sitemap.match(new RegExp(`<loc>${domain}/publications/${slug}</loc>\\s*<lastmod>([^<]+)</lastmod>`))?.[1];
+    assert.match(lastModified ?? "", /^\d{4}-\d{2}-\d{2}$/, slug);
+    if (schema.datePublished) assert.equal(lastModified, schema.datePublished);
     assert.match(citationDate, /^\d{4}(?:\/\d{2}\/\d{2})?$/);
     if (schema.datePublished) {
       assert.equal(meta.get("citation_publication_date"), schema.datePublished.replaceAll("-", "/"));
@@ -110,6 +113,18 @@ test("the sitemap covers canonical pages with complete metadata and semantic HTM
   const sitemap = await read("sitemap.xml");
   const urls = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), ([, url]) => url);
   assert.equal(new Set(urls).size, urls.length);
+  const lastModifiedByUrl = new Map(
+    Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g),
+      ([, url, lastModified]) => [url, lastModified]),
+  );
+  for (const path of ["/", "/research", "/abhishek-dey", "/projects", "/openhighlights",
+    "/ozon-price-tracker", "/ru/ozon-price-tracker", "/uniassist", "/save-image-as", "/flappy-bird"]) {
+    assert.match(lastModifiedByUrl.get(domain + path) ?? "", /^\d{4}-\d{2}-\d{2}$/, path);
+  }
+  for (const path of ["/save-image-as/privacy", "/flappy-bird/privacy", "/flappy-bird/privacy/ru"]) {
+    assert.ok(!urls.includes(domain + path), path);
+    assert.ok(await read(`${path.slice(1)}.html`));
+  }
   for (const path of ["/", "/research", "/projects", "/abhishek-dey", "/publications"]) {
     assert.ok(urls.includes(domain + path));
   }

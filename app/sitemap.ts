@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 // Update these dates when the corresponding page content or metadata changes.
 const datedRoutes = [
-  ["/", "2026-12-06"],
+  ["/", "2026-12-12"],
   ["/research", "2026-12-06"],
   [researcherPath, "2026-12-06"],
   ["/projects", "2026-12-06"],

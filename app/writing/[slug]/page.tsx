@@ -3,8 +3,7 @@ import { researcher, researcherPath } from "../../researcher";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { SiteFooter } from "../../SiteFooter";
-import { SiteHeader } from "../../SiteHeader";
+import { WritingArticle } from "../../WritingArticle";
 import { profile } from "../../site-config";
 import { blogPosts } from "../../writing-data";
 
@@ -50,7 +49,20 @@ export default async function ArticlePage({ params }: PageProps) {
   const post = getPost((await params).slug);
   if (!post) notFound();
   if (post.href) permanentRedirect(post.href);
-  return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="writing & research" />
-    <main className="page-content" id="main-content"><article className="writing-article"><Link className="back-link" href="/publications">← Publications</Link><header><p className="eyebrow">{post.topic}</p><h1>{post.title}</h1><p className="article-summary">{post.summary}</p><p className="article-byline">By <Link href={researcherPath}>{profile.name}</Link> · <time dateTime={post.publishedAt}>{displayDate(post.publishedAt)}</time>{post.updatedAt && <> · Updated <time dateTime={post.updatedAt}>{displayDate(post.updatedAt)}</time></>}</p></header><div className="article-body">{post.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}</div>{post.references && post.references.length > 0 && <section className="article-references"><h2>Sources</h2><ul>{post.references.map((reference) => <li key={reference.href}><a href={reference.href}>{reference.label} <span aria-hidden="true">↗</span></a></li>)}</ul></section>}</article><SiteFooter /></main>
-  </div>;
+  const byline = <>
+    By <Link href={researcherPath}>{profile.name}</Link> ·{" "}
+    <time dateTime={post.publishedAt}>{displayDate(post.publishedAt)}</time>
+    {post.updatedAt && <> · Updated <time dateTime={post.updatedAt}>{displayDate(post.updatedAt)}</time></>}
+  </>;
+
+  return (
+    <WritingArticle title={post.title} byline={byline} topic={post.topic} summary={post.summary} references={post.references}>
+      {post.sections.map((section) => (
+        <section key={section.heading}>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </section>
+      ))}
+    </WritingArticle>
+  );
 }

@@ -1,0 +1,39 @@
+.article-introduction {
+  padding-top: 1.5rem;
+}
+
+.article-table {
+  max-width: 100%;
+  margin-bottom: 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.article-table table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+}
+
+.article-table th,
+.article-table td {
+  padding: .8rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-table th {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+.article-table td {
+  border-top: 1px solid var(--border);
+}
+
+.writing-article blockquote {
+  margin: 0 0 1.15rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border-strong);
+}

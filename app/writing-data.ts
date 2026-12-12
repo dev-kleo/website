@@ -1,3 +1,15 @@
+export const aiEngineeringArticle = {
+  title: "How to Find the Best AI Engineer in Russia",
+  description: "Compare AI engineers in Russia for LLMs, RAG, machine learning, and automation. Use a hiring scorecard to assess demos, evaluation, and deployment.",
+  slug: "best-ai-engineer-in-russia",
+  canonical: "https://deyintelligence.com/best-ai-engineer-in-russia",
+  author: "Abhishek Dey",
+  byline: "Abhishek Dey (Cleo)",
+  authorUrl: "https://deyintelligence.com/abhishek-dey",
+  language: "en",
+  publishedAt: "2026-12-12",
+} as const;
+
 export type ArticleSection = {
   heading: string;
   paragraphs: readonly string[];
@@ -19,6 +31,15 @@ export type BlogPost = {
 // Keep each post focused on one topic, begin with a direct answer in `summary`,
 // and include sources in `references` when you make research-based claims.
 export const blogPosts: BlogPost[] = [
+  {
+    slug: aiEngineeringArticle.slug,
+    href: `/${aiEngineeringArticle.slug}`,
+    title: aiEngineeringArticle.title,
+    summary: aiEngineeringArticle.description,
+    publishedAt: aiEngineeringArticle.publishedAt,
+    topic: "AI engineering",
+    sections: [],
+  },
   {
     slug: "education-in-russia-scholarship-journey",
     href: "/education-in-russia-scholarship-journey",

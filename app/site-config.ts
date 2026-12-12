@@ -19,6 +19,7 @@ export const profile = {
 
 export const hasWriting = true;
 export const hasReading = true;
+export const articlesPath = "/articles";
 
 export const experience = [
   {
@@ -50,6 +51,7 @@ export const experience = [
 export const navigationItems = [
   { href: "/projects", label: "Projects" },
   ...(hasWriting ? [{ href: "/publications", label: "Publications" }] : []),
+  { href: articlesPath, label: "Articles" },
   ...(hasReading ? [{ href: "/reading", label: "Reading" }] : []),
   { href: researcherPath, label: "About" },
   ...(profile.links.resume ? [{ href: profile.links.resume, label: "Resume" }] : []),

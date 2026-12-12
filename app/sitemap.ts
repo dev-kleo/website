@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { projects } from "./projects-data";
 import { paperPath, publications, publicationsPath } from "./publications-data";
 import { researcher, researcherPath } from "./researcher";
-import { blogPosts } from "./writing-data";
+import { articlesPath } from "./site-config";
+import { articlePath, blogPosts } from "./writing-data";
 
 export const dynamic = "force-static";
 
@@ -23,6 +24,7 @@ const datedRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const undatedRoutes = [
     publicationsPath,
+    articlesPath,
     "/reading",
     ...projects.filter((project) => !project.href).map((project) => `/projects/${project.slug}`),
   ];
@@ -32,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: datePublished ?? (slug === "exchange-rate-pass-through-russia" ? "2026-12-06" : dateOnline),
   }));
   const articles = blogPosts.map((post) => ({
-    url: `${researcher.domain}${post.href ?? `/writing/${post.slug}`}`,
+    url: `${researcher.domain}${articlePath(post)}`,
     lastModified: new Date(post.updatedAt ?? post.publishedAt),
   }));
 

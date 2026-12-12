@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { articlesPath } from "./site-config";
 
 type WritingArticleProps = {
   title: string;
@@ -16,10 +17,10 @@ export function WritingArticle({ title, byline, topic, summary, children, refere
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <SiteHeader active="writing & research" />
+      <SiteHeader active="articles" />
       <main className="page-content" id="main-content">
         <article className="writing-article">
-          <Link className="back-link" href="/publications">← Publications</Link>
+          <Link className="back-link" href={articlesPath}>← Articles</Link>
           <header>
             {topic && <p className="eyebrow">{topic}</p>}
             <h1>{title}</h1>

@@ -27,6 +27,10 @@ export type BlogPost = {
   references?: readonly { label: string; href: string }[];
 };
 
+export function articlePath(post: BlogPost) {
+  return post.href ?? `/writing/${post.slug}`;
+}
+
 // Add a post here to publish a complete, indexable article at /writing/[slug].
 // Keep each post focused on one topic, begin with a direct answer in `summary`,
 // and include sources in `references` when you make research-based claims.

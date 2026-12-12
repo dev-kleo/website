@@ -4,8 +4,8 @@
 // /classic.
 import { projects } from "./projects-data";
 import { currentlyReading } from "./reading-data";
-import { experience, navigationItems, profile } from "./site-config";
-import { blogPosts } from "./writing-data";
+import { articlesPath, experience, navigationItems, profile } from "./site-config";
+import { articlePath, blogPosts } from "./writing-data";
 import { identitySchema, serializeJsonLd } from "./academic-seo";
 import { publicationsPath } from "./publications-data";
 import { homeTitle, labDescription, researcher, researcherPath } from "./researcher";
@@ -71,6 +71,9 @@ section.block{border-top:1px solid var(--line)}
 section.block .wrap{padding-top:128px;padding-bottom:128px}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:64px}
 .span2{grid-column:span 2;min-width:0}
+#writing .split{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#writing .span2{grid-column:auto}
+@media (max-width:768px){#writing .split{grid-template-columns:minmax(0,1fr);gap:24px}}
 h2.h{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:48px;line-height:1.08;letter-spacing:-.02em}
 .list{border-top:1px solid var(--line)}
 .row .t{font-weight:400;font-family:'Newsreader',Georgia,serif;font-size:24px;line-height:1.3;max-width:560px}
@@ -162,7 +165,7 @@ const projectCards = projects
 const postRows = blogPosts
   .map(
     (post) =>
-      `<a class="row" href="${esc(post.href ?? `/writing/${post.slug}`)}"><div><h3 class="t">${esc(post.title)}</h3></div><div class="r mono">${esc(month(post.publishedAt))}</div></a>`,
+      `<a class="row" href="${esc(articlePath(post))}"><div><h3 class="t">${esc(post.title)}</h3></div><div class="r mono">${esc(month(post.publishedAt))}</div></a>`,
   )
   .join("\n");
 
@@ -259,13 +262,13 @@ ${projectCards}
 <p style="margin-top:48px;font-size:15px"><a class="link-arrow" href="/projects" style="font-weight:500">All projects &rarr;</a></p>
 </div></section>
 
-<section class="block" id="writing"><div class="wrap"><div class="split reveal">
-<div><p class="eyebrow" style="margin-bottom:16px">Writing &amp; reading</p><h2 class="h">Notes, and the shelf behind them.</h2></div>
+<section class="block" id="writing" aria-labelledby="articles-heading"><div class="wrap"><div class="split reveal">
+<h2 class="h" id="articles-heading">Articles</h2>
 <div class="span2"><div class="list">
 ${postRows}
 </div>
+<p style="margin-top:32px;font-size:15px;font-weight:500"><a class="link-arrow" href="${articlesPath}">All articles &rarr;</a></p>
 ${shelf}
-<p style="margin-top:32px;font-size:15px;font-weight:500"><a class="link-arrow" href="${publicationsPath}">All publications &rarr;</a></p>
 </div>
 </div></div></section>
 

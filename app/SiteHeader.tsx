@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMark } from "./BrandMark";
 import { researcherPath } from "./researcher";
-import { profile } from "./site-config";
+import { articlesPath, profile } from "./site-config";
 import { ThemeToggle } from "./ThemeToggle";
 import { WebsiteTranslator } from "./WebsiteTranslator";
 
@@ -15,6 +15,7 @@ const MENU = [
   { href: "https://play.deyintelligence.com/", label: "Play", key: "play" },
   { href: "/#experience", label: "Experience", key: "experience" },
   { href: "/publications", label: "Publications", key: "publications" },
+  { href: articlesPath, label: "Articles", key: "articles" },
   { href: "/reading", label: "Reading", key: "reading" },
   { href: researcherPath, label: "About", key: "about" },
   { href: "/#contact", label: "Contact", key: "contact" },

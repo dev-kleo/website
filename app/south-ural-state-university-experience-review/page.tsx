@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { profile } from "../site-config";
+import { articlesPath, profile } from "../site-config";
 
 const title = "South Ural State University Experience: My Honest Review";
 const description = "An Indian master's student shares an honest South Ural State University review covering classes, professors, scholarships, work, and daily life in Chelyabinsk.";
@@ -148,10 +148,10 @@ export const metadata: Metadata = {
 };
 
 export default function SouthUralExperiencePage() {
-  return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="writing & research" />
+  return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="articles" />
     <main className="page-content" id="main-content">
       <article className="experience-article">
-        <Link className="back-link" href="/writing">← Writing &amp; research</Link>
+        <Link className="back-link" href={articlesPath}>← Articles</Link>
         <header className="experience-header">
           <p className="eyebrow">Personal field note · South Ural State University experience</p>
           <h1>South Ural State University Experience: My Honest Review</h1>

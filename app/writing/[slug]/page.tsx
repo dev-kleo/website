@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { WritingArticle } from "../../WritingArticle";
 import { profile } from "../../site-config";
-import { blogPosts } from "../../writing-data";
+import { articlePath, blogPosts } from "../../writing-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -24,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  const path = post.href ?? `/writing/${post.slug}`;
+  const path = articlePath(post);
   const metadata = pageMetadata(path, `${post.title} — DeyIntelligence`, post.summary, "article");
   const url = `${profile.siteUrl}/writing/${post.slug}`;
   const schema = {

@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
-import { profile } from "../site-config";
+import { articlesPath, profile } from "../site-config";
 
 const title = "My Education in Russia Scholarship Journey";
 const description = "How I received a Russian Government Scholarship, began my master’s degree in Chelyabinsk, and learned what funded study in Russia actually covers.";
@@ -179,10 +179,10 @@ export const metadata: Metadata = {
 };
 
 export default function EducationInRussiaScholarshipPage() {
-  return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="writing & research" />
+  return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="articles" />
     <main className="page-content" id="main-content">
       <article className="experience-article">
-        <Link className="back-link" href="/writing">← Writing &amp; research</Link>
+        <Link className="back-link" href={articlesPath}>← Articles</Link>
         <header className="experience-header">
           <p className="eyebrow">Education in Russia · Scholarship journey</p>
           <h1>My Education in Russia Scholarship Journey</h1>

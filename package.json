@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node build/structured-data.mjs",
+    "build": "next build && node build/structured-data.mjs && tsx build/llms.mjs",
     "start": "next start",
     "test": "npm run build",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
+    "@mixmark-io/domino": "2.2.0",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
@@ -33,6 +34,9 @@
     "eslint-config-next": "16.2.6",
     "react-server-dom-webpack": "19.2.6",
     "tailwindcss": "4.2.1",
+    "tsx": "4.22.1",
+    "turndown": "7.2.0",
+    "turndown-plugin-gfm": "1.0.2",
     "typescript": "5.9.3",
     "vinext": "0.0.50",
     "vite": "8.0.13",

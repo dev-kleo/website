@@ -110,3 +110,12 @@ The export generates `out/robots.txt` and `out/sitemap.xml`. For
 crawler blocks, and check the zone’s AI Crawl Control and security rules for
 the six explicitly allowed crawlers. Verify the public `/robots.txt` and
 crawler responses after deploying.
+
+## Crawler text files
+
+`public/llms.txt` is the editorial source for the concise index. The production
+build refreshes its project, publication, and article links from the same
+records used by the site. It also generates `out/llms-full.txt` from the
+researcher profile, project and publication records, and the exported article
+bodies. Add new entries to the existing data modules and publish as usual.
+Both text files are deployed as UTF-8 static assets.

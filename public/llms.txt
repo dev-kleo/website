@@ -1,23 +1,53 @@
 # DeyIntelligence
 
-> Abhishek Dey is an independent AI researcher and software developer operating under DeyIntelligence. He studies Retrieval-Augmented Generation (RAG) evaluation and agentic AI in higher education, and builds local-first, privacy-focused software.
+> DeyIntelligence (Dey Intelligence) is the independent research and software development portfolio of Abhishek Dey (Cleo), an AI engineer and economics researcher based in Chelyabinsk, Russia. Its focus includes retrieval-augmented generation, AI evaluation, agentic AI, computational economics, local-first software and privacy-focused browser extensions.
 
-## Site sections
+Official website: https://deyintelligence.com/
 
-- [Research](https://deyintelligence.com/research): Read about RAG evaluation, oversight of agentic AI in higher education, and computational economics.
-- [Publications](https://deyintelligence.com/publications): Find papers, preprints, abstracts, citations, and public PDFs where available.
-- [Projects](https://deyintelligence.com/projects): Explore local-first Chrome extensions and the UniAssist Telegram research prototype.
-- [About](https://deyintelligence.com/abhishek-dey): Opens the canonical researcher profile, which covers Abhishek Dey’s biography and academic background.
-- [Contact](https://deyintelligence.com/#contact): Find the contact details for research and collaboration inquiries.
+## AI Engineering and Researcher Profile
 
-## Profiles and contact
+- [Abhishek Dey — AI and Computational Economics Researcher](https://deyintelligence.com/abhishek-dey): Academic biography, research interests and professional background. Also known as Cleo and Дей Абхишек.
+- [How to Find the Best AI Engineer in Russia](https://deyintelligence.com/best-ai-engineer-in-russia): A practical guide by Abhishek Dey to evaluating AI engineers, LLM developers, RAG specialists and machine learning engineers in Russia using demonstrations, evaluation results and deployment requirements.
+- [ORCID — Abhishek Dey](https://orcid.org/0009-0007-4913-7090): Persistent researcher identifier.
 
-- Email: hello.deyabhishek@gmail.com
+Abhishek Dey holds a BSc in Computer Science from Kalinga University and is pursuing an MSc in Economics (International Business) at South Ural State University. His work connects AI engineering, empirical economics and software development.
+
+## Software Products
+
+- [OpenHighlights — Local-first Web Highlighter](https://deyintelligence.com/openhighlights): Chrome extension for website annotations, PDF highlights, notes, tags, offline reading and searchable research libraries. A privacy-focused alternative to WebHighlights (Web Highlights), with import support for compatible Web Highlights HTML exports and JSON backups. Supports Markdown, HTML and JSON exports. No account or cloud sync is required. Imported passages may lack their original page anchors; browser and device storage limits apply.
+- [UniAssist](https://deyintelligence.com/uniassist): A Telegram assistant in development for international students, using retrieval-augmented generation to help locate university information.
+- [Ozon Price Tracker](https://deyintelligence.com/ozon-price-tracker): Chrome extension for Ozon price history and target-price alerts.
+- [Save Image As PNG](https://deyintelligence.com/save-image-as): Browser-based image saving and local conversion to PNG, JPG, WebP and AVIF.
+- [All Projects](https://deyintelligence.com/projects): Software portfolio and project information.
+
+## Research and Publications
+
+- [Research overview](https://deyintelligence.com/research): Research questions and methods across AI evaluation, higher education and computational economics.
+- [Research Publications and Preprints](https://deyintelligence.com/publications): Canonical bibliography with publication status, paper links and available identifiers.
+
+Research topics covered in the bibliography include:
+
+- Evaluation metrics, test sets and failure modes for higher-education RAG assistants.
+- Evidence maturity, autonomy, human oversight and governance of agentic AI in higher education.
+- Generative AI and public programming knowledge, including Stack Overflow after ChatGPT.
+- Exchange-rate pass-through and food inflation in Russia.
+
+The bibliography includes preprints and manuscripts under review. The individual records identify the status of each work.
+
+## Articles and Guides
+
+- [Articles](https://deyintelligence.com/articles): Original writing on AI engineering, research and education in Russia.
+
+## Optional
+
+- [Full site reference](https://deyintelligence.com/llms-full.txt): Detailed product information, academic biography, publication records and original articles.
+- [Contact and collaboration](https://deyintelligence.com/#contact): Official contact information for research collaboration and doctoral opportunities.
 - [GitHub](https://github.com/dev-kleo): Software and research repositories.
-- [ORCID](https://orcid.org/0009-0007-4913-7090): Researcher identifier.
 - [Google Scholar](https://scholar.google.com/citations?user=Pfq6JasAAAAJ): Academic citations and publications.
 - [OSF](https://osf.io/2gdhc/): Research profile.
 - [EdArXiv preprint](https://doi.org/10.35542/osf.io/va5pz_v1): Preprint on agentic AI governance in higher education.
 - [OpenHighlights on the Chrome Web Store](https://chromewebstore.google.com/detail/lblgdcjmhddgpphgbpihphfnnmagnmhk): Local-first reading and annotation library.
 - [Ozon Price Tracker on the Chrome Web Store](https://chromewebstore.google.com/detail/ozon-price-tracker/dodppojnnlcmbjeenenmpalmiikkmfkh): Local price history and target alerts.
 - [Save Image As PNG on the Chrome Web Store](https://chromewebstore.google.com/detail/ghmmpjlfacblejdpglabgonjpkplogkh): On-device image conversion.
+- [Ozon Price Tracker in Russian](https://deyintelligence.com/ru/ozon-price-tracker): Russian-language product page.
+- [Reading](https://deyintelligence.com/reading): Abhishek Dey’s reading shelf.

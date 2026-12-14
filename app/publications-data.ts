@@ -3,7 +3,12 @@ import { researcher } from "./researcher";
 // Add papers here. Filter options, counts and JSON-LD are derived from this array.
 // Leave unavailable publication facts undefined until they can be verified.
 export type Status = "Preprint" | "Under review" | "In preparation" | "Published";
-export const LINK_LABELS = { ssrn: "SSRN", researchsquare: "Research Square", doi: "DOI", arxiv: "arXiv", paper: "View paper", pdf: "PDF", code: "Code", slides: "Slides" } as const;
+export const RELATED_LINK_LABELS = {
+  zenodoVersions: "Zenodo (all versions)",
+  zenodoEarlierVersion: "Zenodo (earlier version)",
+  studyRegistration: "OSF study registration",
+} as const;
+export const LINK_LABELS = { ssrn: "SSRN", researchsquare: "Research Square", doi: "DOI", arxiv: "arXiv", paper: "View paper", pdf: "PDF", code: "Code", slides: "Slides", ...RELATED_LINK_LABELS } as const;
 
 export type Publication = {
   slug: string;
@@ -78,6 +83,11 @@ const publicationRecords: Publication[] = [
     doi: "10.5281/zenodo.23659588",
     preprintUrl: "https://zenodo.org/records/23659588",
     pdfUrl: "/publications/rag-assistants-higher-education.pdf",
+    links: {
+      zenodoVersions: "https://doi.org/10.5281/zenodo.23659256",
+      zenodoEarlierVersion: "https://doi.org/10.5281/zenodo.23659257",
+      studyRegistration: "https://doi.org/10.17605/osf.io/49w8p",
+    },
     pdfLicense: "https://creativecommons.org/licenses/by/4.0/",
     summary: "A systematic review of 59 studies on university RAG assistants, with a checklist for reporting evaluation metrics, test sets, and failure modes.",
     abstract: "Background. Universities are increasingly adopting retrieval-augmented generation (RAG) assistants to answer student questions about admissions, regulations and services, but it is unclear how well the published evaluations support the accuracy these systems claim. Methods. We searched OpenAlex with five documented queries on 18 October 2026 (378 records, 310 after de-duplication), added 11 studies found by web search, screened 321 records and assessed 76 reports. Fifty-nine studies from 17 countries met the criteria. Screening and extraction were done with an AI assistant under the supervision of one author, and the review was registered retrospectively on OSF. Each study was coded on 13 fields and scored against an 11-item reporting checklist. Sixty-seven sought reports could not be retrieved. Results. Fifty-three of the 59 studies date from 2025 or 2026. Twenty-five name a retrieval metric and 23 a faithfulness or hallucination metric. Twenty-four of the 38 studies that report a test-set size use 100 questions or fewer, and 10 test on real user questions. Eighteen use an LLM-based judge, but only 3 report agreement between human raters. No study tests for outdated information, and only 3 report results by language. Reported faithfulness scores range from 0.19 to 0.96 across 12 studies. The median checklist score is 2 of 11 and the highest is 7. Conclusion. Retrieval clearly helps on questions about an institution’s own facts, but the evidence on how well these assistants work is thin and not comparable across studies. We offer the checklist as a minimum reporting standard.",

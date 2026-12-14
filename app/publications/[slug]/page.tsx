@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { citationMetadata, pageMetadata, paperSchema, schemaContext, structuredData } from "../../academic-seo";
-import { paperPath, publications, publicationsPath } from "../../publications-data";
+import { paperPath, publications, publicationsPath, RELATED_LINK_LABELS } from "../../publications-data";
 import { researcher, researcherPath } from "../../researcher";
 import { CopyBibtex } from "./CopyBibtex";
 
@@ -60,6 +60,9 @@ export default async function PaperPage({ params }: Props) {
           {paper.pdfUrl && <a href={paper.pdfUrl}>Download PDF</a>}
           {paper.preprintUrl && <a href={paper.preprintUrl}>Read preprint</a>}
           {paper.codeUrl && <a href={paper.codeUrl}>GitHub repository</a>}
+          {(Object.keys(RELATED_LINK_LABELS) as (keyof typeof RELATED_LINK_LABELS)[]).map((key) => (
+            paper.links[key] && <a key={key} href={paper.links[key]}>{RELATED_LINK_LABELS[key]}</a>
+          ))}
         </div>
         {paper.pdfLicense && <p className="research-meta">PDF by {paper.authors.join(", ")} via {paper.venue}, licensed under <a href={paper.pdfLicense}>CC BY 4.0</a>.</p>}
       </header>

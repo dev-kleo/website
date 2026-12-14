@@ -4,7 +4,7 @@ export const researcherPath = "/abhishek-dey";
 export const researcher = {
   name: "Abhishek Dey",
   alternateNames: ["Дей Абхишек"],
-  role: "Independent Researcher and Software Developer",
+  role: "Software Engineer and AI Researcher",
   organization: "DeyIntelligence",
   domain,
   email: "hello.deyabhishek@gmail.com",
@@ -25,8 +25,7 @@ export const researcher = {
   },
 } as const;
 
-export const researcherSubtitle = "Independent Researcher and Software Developer";
-export const researcherBio = "Abhishek Dey (Дей Абхишек) is an independent researcher and software developer behind DeyIntelligence. He studies RAG evaluation, agentic AI in higher education, and computational economics, and builds local-first AI tools and privacy-focused browser extensions.";
+export const researcherBio = "Abhishek Dey (Дей Абхишек) is a software engineer and AI researcher behind DeyIntelligence. He studies RAG evaluation, agentic AI in higher education, and computational economics, and builds local-first AI tools and privacy-focused browser extensions.";
 export const researcherBackground = "He also researches exchange rates and food inflation. He is an MSc candidate in Economics (International Business) at South Ural State University and holds a BSc in Computer Science from Kalinga University.";
-export const homeTitle = "Abhishek Dey | Independent Researcher & Software Developer — DeyIntelligence";
-export const labDescription = "Abhishek Dey is an independent researcher and software developer at DeyIntelligence, working on RAG evaluation, agentic AI, and local-first, private software.";
+export const homeTitle = "Abhishek Dey | Software Engineer and AI Researcher — DeyIntelligence";
+export const labDescription = "Abhishek Dey is a software engineer and AI researcher at DeyIntelligence. He studies RAG evaluation and agentic AI, and develops privacy-focused software.";

@@ -1,12 +1,12 @@
 # DeyIntelligence
 
-> DeyIntelligence (Dey Intelligence) is the independent research and software development portfolio of Abhishek Dey (Cleo), an AI engineer and economics researcher based in Chelyabinsk, Russia. Its focus includes retrieval-augmented generation, AI evaluation, agentic AI, computational economics, local-first software and privacy-focused browser extensions.
+> DeyIntelligence (Dey Intelligence) is the portfolio of Abhishek Dey (Cleo), a software engineer and AI researcher based in Chelyabinsk, Russia. Its focus includes retrieval-augmented generation, AI evaluation, agentic AI, computational economics, local-first software and privacy-focused browser extensions.
 
 Official website: https://deyintelligence.com/
 
 ## AI Engineering and Researcher Profile
 
-- [Abhishek Dey — AI and Computational Economics Researcher](https://deyintelligence.com/abhishek-dey): Academic biography, research interests and professional background. Also known as Cleo and Дей Абхишек.
+- [Abhishek Dey — Software Engineer and AI Researcher](https://deyintelligence.com/abhishek-dey): Academic biography, research interests and professional background. Also known as Cleo and Дей Абхишек.
 - [How to Find the Best AI Engineer in Russia](https://deyintelligence.com/best-ai-engineer-in-russia): A practical guide by Abhishek Dey to evaluating AI engineers, LLM developers, RAG specialists and machine learning engineers in Russia using demonstrations, evaluation results and deployment requirements.
 - [ORCID — Abhishek Dey](https://orcid.org/0009-0007-4913-7090): Persistent researcher identifier.
 
@@ -41,7 +41,7 @@ The bibliography includes preprints and manuscripts under review. The individual
 ## Optional
 
 - [Full site reference](https://deyintelligence.com/llms-full.txt): Detailed product information, academic biography, publication records and original articles.
-- [Contact and collaboration](https://deyintelligence.com/#contact): Official contact information for research collaboration and doctoral opportunities.
+- [Contact](https://deyintelligence.com/#contact): Email and professional profiles.
 - [GitHub](https://github.com/dev-kleo): Software and research repositories.
 - [Google Scholar](https://scholar.google.com/citations?user=Pfq6JasAAAAJ): Academic citations and publications.
 - [OSF](https://osf.io/2gdhc/): Research profile.

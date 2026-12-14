@@ -1,13 +1,11 @@
 import { BrandMark } from "./BrandMark";
-import { FundingHeading } from "./FundingHeading";
 import { profile } from "./site-config";
 
 // compact drops the app-promo extras (Product Hunt badge) for focused pages.
 export function SiteFooter({ compact = false }: { compact?: boolean }) {
   return (
     <footer className="site-footer" id="contact">
-      <div className="mono dim">Contact</div>
-      <FundingHeading />
+      <h2 className="footer-heading">Contact</h2>
       <div className="mono footer-links">
         <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
         <a href={profile.links.orcid}>ORCID</a>

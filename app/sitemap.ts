@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 const datedRoutes = [
   ["/", "2026-12-14"],
   ["/research", "2026-12-14"],
-  [researcherPath, "2026-12-06"],
+  [researcherPath, "2026-12-14"],
   ["/projects", "2026-12-06"],
   ["/openhighlights", "2026-12-06"],
   ["/ozon-price-tracker", "2026-12-06"],

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { pageMetadata } from "../academic-seo";
-import { HeroKicker } from "../HeroKicker";
 import { HeroTitle } from "../HeroTitle";
 import { HomeShowcase } from "../HomeShowcase";
 import { LoadingIntro } from "../LoadingIntro";
@@ -22,7 +21,7 @@ export default function Home() {
     <SiteHeader active="home" />
     <main id="main-content">
       <section className="home-hero">
-        <HeroKicker />
+        <p className="mono rise hero-kicker" style={{ "--d": "3.9s" } as React.CSSProperties}>{profile.role}</p>
         <HeroTitle />
         <p className="hero-lede rise" style={{ "--d": "4.4s" } as React.CSSProperties}>Abhishek Dey builds grounded AI tools and writes research at the intersection of software and economics.</p>
         <div className="mono hero-facts rise" style={{ "--d": "4.7s" } as React.CSSProperties}>

@@ -116,7 +116,7 @@ function renderPaper(paper) {
 const articleTexts = await Promise.all(blogPosts.map(renderArticle));
 const full = [
   "# DeyIntelligence — Full site reference",
-  "> DeyIntelligence is the independent research and software portfolio of Abhishek Dey, also known as Cleo and Дей Абхишек. He is an AI engineer and economics researcher based in Chelyabinsk, Russia.",
+  "> DeyIntelligence is the independent research and software portfolio of Abhishek Dey, also known as Cleo and Дей Абхишек. He is a software engineer and AI researcher based in Chelyabinsk, Russia.",
   `${link("Official website", "/")} · ${link("Concise site index", "/llms.txt")}`,
   "## Academic biography",
   link("Canonical profile for Abhishek Dey", researcher.canonicalProfileUrl),

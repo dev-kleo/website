@@ -3,11 +3,11 @@ import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { identitySchema, pageMetadata, structuredData } from "../academic-seo";
 import { publicationsPath } from "../publications-data";
-import { researcher, researcherBackground, researcherBio, researcherSubtitle } from "../researcher";
+import { researcher, researcherBackground, researcherBio } from "../researcher";
 
 export const metadata = { ...pageMetadata(
   researcher.canonicalProfileUrl,
-  "Abhishek Dey — AI & Computational Economics Researcher | DeyIntelligence",
+  `${researcher.name} — ${researcher.role} | ${researcher.organization}`,
   "Read Abhishek Dey’s biography, research interests in RAG evaluation and agentic AI, and work on local-first software and browser extensions at DeyIntelligence.",
   "profile",
 ), other: structuredData(identitySchema(true)) };
@@ -23,11 +23,11 @@ export default function ResearcherPage() {
         <header className="about-hero">
           <p className="eyebrow">{researcher.organization}</p>
           <h1>{name}</h1>
-          <p>{researcherSubtitle}</p>
+          <p>{researcher.role}</p>
           <p lang="ru">{alternateNames[0]}</p>
         </header>
         <section className="about-section">
-          <h2>Academic biography</h2>
+          <h2>About Abhishek Dey</h2>
           <p>{researcherBio}</p>
           <p>{researcherBackground}</p>
         </section>

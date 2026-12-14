@@ -22,7 +22,7 @@ export function identitySchema(isProfile = false) {
         url: researcher.domain,
         email: researcher.email,
         jobTitle: researcher.role,
-        disambiguatingDescription: "Independent researcher and software developer behind DeyIntelligence",
+        disambiguatingDescription: `${researcher.role} behind ${researcher.organization}`,
         knowsAbout: researcher.topics,
         affiliation: organization,
         sameAs: Object.values(researcher.profiles),

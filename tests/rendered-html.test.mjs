@@ -159,7 +159,7 @@ test("crawler allowances and app structured data are exported", async () => {
 
   const homepage = readSchema(await read("index.html"));
   const identity = homepage["@graph"].find((item) => item["@id"] === person);
-  assert.equal(identity.jobTitle, "Independent Researcher and Software Developer");
+  assert.equal(identity.jobTitle, "Software Engineer and AI Researcher");
   assert.equal(identity.email, "hello.deyabhishek@gmail.com");
 
   for (const file of ["projects", "openhighlights", "save-image-as", "ozon-price-tracker", "ru/ozon-price-tracker", "flappy-bird", "uniassist"]) {

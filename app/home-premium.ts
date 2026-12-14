@@ -51,12 +51,6 @@ a.row:hover{background:#F5F4ED;padding-left:24px}
 .link-arrow:hover{color:var(--clay);transform:translateX(4px)}
 .grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#E4E2D8 1px,transparent 1px),linear-gradient(90deg,#E4E2D8 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 38%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 70% 65% at 50% 38%,#000 15%,transparent 75%);animation:drift 30s linear infinite}
 @keyframes drift{to{background-position:64px 64px}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,70,42,.5)}100%{box-shadow:0 0 0 10px rgba(180,70,42,0)}}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--clay);margin-right:12px;vertical-align:1px;animation:pulse 2.2s ease-out infinite}
-@keyframes typing{to{width:28ch}}
-.type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;animation:typing 2s steps(28) .9s forwards}
-@keyframes blink{50%{opacity:0}}
-.caret{display:inline-block;width:1ch;height:1.1em;background:var(--ink);margin-left:4px;vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;padding-top:144px;padding-bottom:96px}
 .hero h1{max-width:900px;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(44px,7.2vw,92px);line-height:1.02;letter-spacing:-.025em}
@@ -104,7 +98,6 @@ section.cv{background:#F5F4ED}
 .contact{background:#141413;color:var(--paper)}
 .contact .wrap{padding-top:128px;padding-bottom:64px}
 .contact h2{max-width:760px;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.025em}
-.contact .sub{margin-top:28px;max-width:560px;font-size:18px;line-height:1.6;color:#C9C7BC}
 .contact .mail{display:inline-block;margin-top:40px;background:var(--paper);color:var(--ink);padding:15px 28px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .4s var(--ease)}
 .contact .mail:hover{transform:translateY(-2px)}
 .foot{margin-top:112px;padding-top:28px;border-top:1px solid #3D3D3A;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:#A8A69C}
@@ -149,8 +142,7 @@ section#film .wrap{padding-top:0}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.grid-bg,.dot,.caret{animation:none!important}
-.type{animation:none!important;width:28ch}
+.grid-bg{animation:none!important}
 .reveal{animation:none!important;opacity:1!important;transform:none!important}
 .btn-dark,.btn-line,.row,.card,.link-arrow,.contact .mail{transition:none!important}
 .btn-dark:hover,.btn-line:hover,.card:hover,.link-arrow:hover,.contact .mail:hover{transform:none!important}
@@ -236,14 +228,13 @@ ${menuHtml}
 <section class="hero" id="top">
 <div class="grid-bg" aria-hidden="true"></div>
 <div class="wrap">
-<p class="mono eyebrow-line" style="margin:0 0 28px;font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:500"><span class="dot" aria-hidden="true"></span><span class="type">seeking phd positions &middot; 2027</span><span class="caret" aria-hidden="true"></span></p>
-<h1>Independent research and software development.</h1>
-<p class="lede"><b><a href="${researcherPath}">${esc(researcher.name)}</a></b> is an independent researcher and software developer behind DeyIntelligence who studies retrieval-augmented generation (RAG) evaluation and agentic AI in higher education and builds local-first AI tools and privacy-focused browser extensions.</p>
+<h1>Software engineering and AI research.</h1>
+<p class="lede"><b><a href="${researcherPath}">${esc(researcher.name)}</a></b> is a software engineer and AI researcher behind DeyIntelligence who studies retrieval-augmented generation (RAG) evaluation and agentic AI in higher education and builds local-first AI tools and privacy-focused browser extensions.</p>
 <div class="cta"><a class="btn-dark" href="${publicationsPath}">Browse publications</a><a class="btn-line" href="/research">Research overview</a></div>
 <div class="links mono"><a class="link-arrow" href="${esc(profile.links.orcid)}">ORCID ${esc(researcher.profiles.orcid.split("/").pop() ?? "")} &#8599;</a><a class="link-arrow" href="${esc(profile.links.github)}">GitHub &#8599;</a><a class="link-arrow" href="${esc(profile.links.linkedin)}">LinkedIn &#8599;</a><a class="link-arrow" href="mailto:${esc(profile.links.email)}">Email &#8599;</a></div>
 <div class="strip">
 <div><div class="k mono">Degree</div><div class="v">MSc Economics (International Business)<br><span>South Ural State University, 2025&ndash;2027</span></div></div>
-<div><div class="k mono">Funding</div><div class="v">Fully funded scholarship<br><span>Awarded for the second year</span></div></div>
+<div><div class="k mono">Software</div><div class="v">Local-first AI tools<br><span>Privacy-focused browser extensions</span></div></div>
 <div><div class="k mono">Research</div><div class="v">Generative AI, AI governance<br><span>Macroeconomics and inflation</span></div></div>
 <div><div class="k mono">Languages</div><div class="v">IELTS 7.0<br><span>English, Russian (A2), Bengali, Hindi</span></div></div>
 </div>
@@ -282,8 +273,7 @@ ${experienceRows}
 </div></div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-<h2 class="reveal">Open to a conversation.</h2>
-<p class="sub">For research supervision, PhD opportunities, or collaboration.</p>
+<h2 class="reveal">Contact</h2>
 <a class="mail" href="mailto:${esc(profile.links.email)}">${esc(profile.links.email)}</a>
 <div class="foot mono"><div>&copy; 2026 ${esc(profile.name)} &middot; Chelyabinsk, Russia</div><nav aria-label="Footer"><a href="${esc(profile.links.github)}">GitHub</a><a href="${esc(profile.links.linkedin)}">LinkedIn</a><a href="${esc(profile.links.orcid)}">ORCID</a></nav></div>
 </div></section>

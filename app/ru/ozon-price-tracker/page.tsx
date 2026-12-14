@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: ru.title,
   description: ru.description,
   alternates: { canonical: ru.path, languages: { en: en.path, ru: ru.path, "x-default": en.path } },
-  openGraph: { type: "website", locale: "ru_RU", alternateLocale: ["en_US"], siteName: profile.brand, title: ru.title, description: ru.description, url: ru.path, images: [{ url: "/og-v2.png", width: 1731, height: 909, alt: "DeyIntelligence — Abhishek Dey, Independent Researcher and Software Developer" }] },
+  openGraph: { type: "website", locale: "ru_RU", alternateLocale: ["en_US"], siteName: profile.brand, title: ru.title, description: ru.description, url: ru.path, images: [{ url: "/og-v2.png", width: 1731, height: 909, alt: "DeyIntelligence — Abhishek Dey, Software Engineer and AI Researcher" }] },
   twitter: { card: "summary_large_image", title: ru.title, description: ru.description, images: ["/og-v2.png"] },
 };
 

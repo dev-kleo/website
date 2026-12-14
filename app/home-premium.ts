@@ -17,6 +17,10 @@ const month = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
 const css = `
+@font-face{font-family:Inter;src:url('/fonts/inter-latin-wght.woff2') format('woff2');font-style:normal;font-weight:400 600;font-display:swap}
+@font-face{font-family:Newsreader;src:url('/fonts/newsreader-latin.woff2') format('woff2');font-style:normal;font-weight:300 500;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/fonts/ibm-plex-mono-400.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/fonts/ibm-plex-mono-500.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
 :root{--ease:cubic-bezier(.16,1,.3,1);--ink:#141413;--muted:#5E5D59;--line:#E8E6DC;--paper:#FAF9F5;--soft:#F0EEE6;--clay:#B4462A}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -36,8 +40,6 @@ nav.main{display:flex;flex-wrap:wrap;gap:28px;font-size:14px}
 .nav-link{color:var(--muted);transition:color .2s}
 .nav-link:hover{color:var(--ink)}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.hero-in{opacity:0;animation:rise 1.1s var(--ease) forwards}
-.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
 @supports (animation-timeline:view()){.reveal{opacity:0;animation:rise linear both;animation-timeline:view();animation-range:entry 5% entry 40%}}
 .btn-dark{display:inline-block;background:var(--ink);color:var(--paper);padding:15px 28px;border-radius:999px;font-size:15px;font-weight:500;transition:background .25s,transform .4s var(--ease)}
 .btn-dark:hover{background:#3D3D3A;transform:translateY(-2px)}
@@ -149,7 +151,7 @@ section#film .wrap{padding-top:0}
 html{scroll-behavior:auto}
 .grid-bg,.dot,.caret{animation:none!important}
 .type{animation:none!important;width:28ch}
-.hero-in,.reveal{animation:none!important;opacity:1!important;transform:none!important}
+.reveal{animation:none!important;opacity:1!important;transform:none!important}
 .btn-dark,.btn-line,.row,.card,.link-arrow,.contact .mail{transition:none!important}
 .btn-dark:hover,.btn-line:hover,.card:hover,.link-arrow:hover,.contact .mail:hover{transform:none!important}
 }
@@ -221,8 +223,8 @@ export const homeHtml = `<!doctype html>
 <meta name="twitter:description" content="${esc(labDescription)}">
 <meta name="twitter:image" content="${esc(researcher.domain)}/og-v2.png">
 <script type="application/ld+json">${serializeJsonLd(identitySchema())}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 </head>
 <body>
@@ -234,12 +236,12 @@ ${menuHtml}
 <section class="hero" id="top">
 <div class="grid-bg" aria-hidden="true"></div>
 <div class="wrap">
-<p class="hero-in mono eyebrow-line" style="margin:0 0 28px;font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:500"><span class="dot" aria-hidden="true"></span><span class="type">seeking phd positions &middot; 2027</span><span class="caret" aria-hidden="true"></span></p>
-<h1 class="hero-in d1">Independent research and software development.</h1>
-<p class="lede hero-in d2"><b><a href="${researcherPath}">${esc(researcher.name)}</a></b> is an independent researcher and software developer behind DeyIntelligence who studies retrieval-augmented generation (RAG) evaluation and agentic AI in higher education and builds local-first AI tools and privacy-focused browser extensions.</p>
-<div class="cta hero-in d3"><a class="btn-dark" href="${publicationsPath}">Browse publications</a><a class="btn-line" href="/research">Research overview</a></div>
-<div class="links mono hero-in d4"><a class="link-arrow" href="${esc(profile.links.orcid)}">ORCID ${esc(researcher.profiles.orcid.split("/").pop() ?? "")} &#8599;</a><a class="link-arrow" href="${esc(profile.links.github)}">GitHub &#8599;</a><a class="link-arrow" href="${esc(profile.links.linkedin)}">LinkedIn &#8599;</a><a class="link-arrow" href="mailto:${esc(profile.links.email)}">Email &#8599;</a></div>
-<div class="strip hero-in d4">
+<p class="mono eyebrow-line" style="margin:0 0 28px;font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:500"><span class="dot" aria-hidden="true"></span><span class="type">seeking phd positions &middot; 2027</span><span class="caret" aria-hidden="true"></span></p>
+<h1>Independent research and software development.</h1>
+<p class="lede"><b><a href="${researcherPath}">${esc(researcher.name)}</a></b> is an independent researcher and software developer behind DeyIntelligence who studies retrieval-augmented generation (RAG) evaluation and agentic AI in higher education and builds local-first AI tools and privacy-focused browser extensions.</p>
+<div class="cta"><a class="btn-dark" href="${publicationsPath}">Browse publications</a><a class="btn-line" href="/research">Research overview</a></div>
+<div class="links mono"><a class="link-arrow" href="${esc(profile.links.orcid)}">ORCID ${esc(researcher.profiles.orcid.split("/").pop() ?? "")} &#8599;</a><a class="link-arrow" href="${esc(profile.links.github)}">GitHub &#8599;</a><a class="link-arrow" href="${esc(profile.links.linkedin)}">LinkedIn &#8599;</a><a class="link-arrow" href="mailto:${esc(profile.links.email)}">Email &#8599;</a></div>
+<div class="strip">
 <div><div class="k mono">Degree</div><div class="v">MSc Economics (International Business)<br><span>South Ural State University, 2025&ndash;2027</span></div></div>
 <div><div class="k mono">Funding</div><div class="v">Fully funded scholarship<br><span>Awarded for the second year</span></div></div>
 <div><div class="k mono">Research</div><div class="v">Generative AI, AI governance<br><span>Macroeconomics and inflation</span></div></div>

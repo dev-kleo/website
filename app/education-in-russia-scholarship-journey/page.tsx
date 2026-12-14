@@ -314,7 +314,7 @@ export default function EducationInRussiaScholarshipPage() {
 
           <section><h2>How This Experience Influenced My Work</h2>
             <p>Many international students face similar problems, but the necessary information is often divided across university websites, official documents, emails, portals, and informal conversations.</p>
-            <p>My experience navigating this fragmented information influenced <Link href="/projects/uniassist">UniAssist</Link>, a verified-source university information assistant I am developing for international students.</p>
+            <p>My experience navigating this fragmented information influenced <Link href="/uniassist">UniAssist</Link>, a verified-source university information assistant I am developing for international students.</p>
             <p>The objective is to help students find reliable answers about admissions, scholarships, accommodation, visas, and academic policies without depending entirely on scattered or outdated information.</p>
           </section>
 

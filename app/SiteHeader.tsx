@@ -13,7 +13,7 @@ const GREETINGS = ["DeyIntelligence", "Hello", "नमस्ते", "নমস�
 const MENU = [
   { href: "/#projects", label: "Projects", key: "projects" },
   { href: "https://play.deyintelligence.com/", label: "Play", key: "play" },
-  { href: "/#experience", label: "Experience", key: "experience" },
+  { href: "/#cv", label: "Experience", key: "experience" },
   { href: "/publications", label: "Publications", key: "publications" },
   { href: articlesPath, label: "Articles", key: "articles" },
   { href: "/reading", label: "Reading", key: "reading" },

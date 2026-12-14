@@ -13,3 +13,8 @@ from the Fontsource packages `@fontsource-variable/hanken-grotesk` and
 - `ibm-plex-sans-400-normal.woff2`, `-600-normal`, `-400-italic`: IBM Plex Sans (Latin subset) by IBM, used
 
 Both are SIL OFL 1.1, from `@fontsource-variable/source-serif-4` and `@fontsource/ibm-plex-sans`.
+
+The homepage also bundles the Latin subsets of Inter (weights 400–600),
+Newsreader (weights 300–500 at optical size 36), and IBM Plex Mono (400 and
+500). These are from Google Fonts and their SIL OFL 1.1 licenses are included
+in this directory.

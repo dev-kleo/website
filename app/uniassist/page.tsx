@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { pageMetadata, schemaContext, structuredData } from "../academic-seo";
+import { paperPath } from "../publications-data";
 import { softwareSchema } from "../software-seo";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
@@ -79,6 +81,7 @@ export default function UniAssistPage() {
         <p className="eyebrow">Status</p>
         <h2 id="ua-status">Early access, currently testing with students.</h2>
         <p className="ua-intro">UniAssist is an early-stage project that I designed, built, and deployed myself as a solo developer. It is being tested with a small group of students, and it will keep changing based on what they find missing or wrong.</p>
+        <p className="ua-intro">For the related research, see my <Link href={paperPath("rag-assistants-higher-education")}>systematic review of university RAG assistants</Link> and the <Link href="/research">research overview</Link>.</p>
         <p className="ua-intro">Tried it, or want to? Tell me what worked, what didn’t, and which questions it should answer. <a className="text-action" href={`mailto:${profile.links.email}?subject=UniAssist%20feedback`}>Send feedback <span aria-hidden="true">→</span></a></p>
       </section>
 

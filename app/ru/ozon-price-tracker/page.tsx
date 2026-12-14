@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { structuredData } from "../../academic-seo";
 import { profile } from "../../site-config";
 import { en, ru } from "../../ozon-price-tracker/copy";
-import { DocumentLanguage } from "./DocumentLanguage";
+import { DocumentLanguage } from "../../DocumentLanguage";
 import { Landing, priceTrackerSchema } from "../../ozon-price-tracker/Landing";
 
 export const metadata: Metadata = {
@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 
 export default function OzonPriceTrackerRuPage() {
   return <>
-    <script dangerouslySetInnerHTML={{ __html: "document.documentElement.lang = 'ru';" }} />
     <DocumentLanguage />
     <Landing c={ru} />
   </>;

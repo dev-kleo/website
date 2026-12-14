@@ -1,5 +1,6 @@
 import { pageMetadata } from "../../../academic-seo";
 import Link from "next/link";
+import { DocumentLanguage } from "../../../DocumentLanguage";
 import { SiteFooter } from "../../../SiteFooter";
 import { SiteHeader } from "../../../SiteHeader";
 import { profile } from "../../../site-config";
@@ -14,7 +15,7 @@ export const metadata = {
 };
 
 export default function FlappyBirdPrivacyRuPage() {
-  return <div className="site-shell"><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader active="work" />
+  return <div className="site-shell"><DocumentLanguage /><a className="skip-link" href="#main-content">Перейти к содержимому</a><div lang="en"><SiteHeader active="work" /></div>
     <main className="page-content fb-page" id="main-content" lang="ru">
       <article className="fb-policy">
         <p className="eyebrow"><Link href="/flappy-bird" lang="en">← Flappy Bird</Link> · <Link href="/flappy-bird/privacy" hrefLang="en" lang="en">English version</Link></p>
@@ -53,7 +54,7 @@ export default function FlappyBirdPrivacyRuPage() {
         <p>Вопросы по этой политике: <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a></p>
         <p>Разработчик: {profile.brand}, {profile.name}.</p>
       </article>
-      <SiteFooter />
+      <div lang="en"><SiteFooter /></div>
     </main>
   </div>;
 }

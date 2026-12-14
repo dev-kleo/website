@@ -39,6 +39,7 @@ export default function ResearchPage() {
           <section className="about-section">
             <h2>What does Abhishek Dey research?</h2>
             <p>Abhishek Dey studies how to evaluate retrieval-augmented generation (RAG) systems and oversee agentic AI in higher education. His work examines which metrics, test sets, and failure modes researchers report, and what evidence can justify giving an AI system more autonomy. He also studies computational economics, including exchange rates and food inflation.</p>
+            <p><Link href="/uniassist">UniAssist</Link> applies retrieval-augmented generation to university questions from international students. It is currently being tested in Telegram.</p>
           </section>
           <section className="about-section">
             <h2>Where can I read Abhishek Dey’s research?</h2>
